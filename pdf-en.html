@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Studio - Free Online PDF Editor, No Uploads | Hutu Labs</title>
+<link rel="manifest" href="/pdf-manifest.json">
+<meta name="theme-color" content="#0b5fff">
+<meta name="description" content="Free PDF editor: edit text, remove images, erase areas, permanently redact sensitive information, merge and delete pages. Files are processed entirely in your browser and never uploaded to any server - safe for contracts, audit reports and bid documents.">
+<style>
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;color:#1a1a1a;background:#fafafa}
+main{max-width:760px;margin:0 auto;padding:56px 24px}
+h1{font-size:38px;margin:0 0 8px}
+.tag{font-size:18px;color:#444;margin:0 0 28px;line-height:1.6}
+.btn{display:inline-block;background:#0b5fff;color:#fff;font-size:18px;padding:14px 36px;border-radius:10px;text-decoration:none}
+.btn:hover{background:#094ecf}
+h2{font-size:22px;margin:40px 0 10px}
+p,li{font-size:16px;line-height:1.7;color:#333}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:18px 24px;margin:14px 0}
+.privacy{background:#eef6ee;border:1px solid #cfe3cf;border-radius:12px;padding:18px 24px;margin:20px 0}
+a{color:#0b5fff}
+footer{margin-top:56px;color:#888;font-size:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+<h1>PDF Studio</h1>
+<p class="tag">Edit PDFs for free: change text, remove images, erase watermarks, merge, delete pages.<br>Your files are never uploaded - everything runs in your own browser.</p>
+<p><a class="btn" href="pdf-app-en.html">Open PDF Studio</a></p>
+
+<div class="privacy">
+<p style="margin:0"><strong>Why no uploads?</strong> Contracts, audit reports, bid documents and ID copies are not things you want to send to a stranger's website. PDF Studio packs the processing engine into the page itself: your file is opened, edited and exported on your own computer, and closing the page leaves no data behind. It even works offline.</p>
+</div>
+
+<h2>What it does</h2>
+<div class="card"><p style="margin:0"><strong>Edit text</strong>: click the original text and it loads for you; apply your change to the page. CJK text renders correctly.</p></div>
+<div class="card"><p style="margin:0"><strong>Remove images and erase areas</strong>: images are outlined in red and deleted with one click; drag a box over any area - stamps and watermarks included.</p></div>
+<div class="card"><p style="margin:0"><strong>Permanent redaction</strong>: truly deletes the selected area including its text layer, so selecting all text cannot reveal it. Before sharing drawings or reports with sensitive figures, use this - not a simple cover-up.</p></div>
+<div class="card"><p style="margin:0"><strong>Merge and delete pages</strong>: join several PDFs in order; delete pages by ticking thumbnails or typing a page range.</p></div>
+<div class="card"><p style="margin:0"><strong>Undo and redo</strong>: Ctrl+Z / Ctrl+Y, export with Ctrl+S, arrow keys turn pages.</p></div>
+
+<h2>How to use</h2>
+<ol>
+<li>Click the button above to open the tool. Chrome or Edge recommended.</li>
+<li>Click "Open PDF", or drag a file straight into the window.</li>
+<li>When done, click "Save / Export" at the top right to download the new file. Your original stays untouched.</li>
+</ol>
+
+<h2>Good to know</h2>
+<ul>
+<li>Normal editing and erasing are cover-ups - the old data remains inside the file. For anything sensitive that leaves your hands, switch to Permanent redaction.</li>
+<li>Scanned pages have no text layer, so no text boxes appear. Drag a box and write your own text, or erase and rewrite.</li>
+<li>Straighten rotated pages before editing so coordinates line up.</li>
+</ul>
+
+<h2>Security and tamper protection</h2>
+<div class="card"><p style="margin:0">This tool is hardened: the page is locked down with a Content Security Policy that forbids connecting to any external server, and the core code is obfuscated. Download only from official channels: this page, the Microsoft Store, and the official itch.io page. The offline file PDF-Studio.html has SHA-256 checksum <code style="word-break:break-all">5f23670a90ec99278c0a73b068c8b10511aa4388d26818144327b4ff276780d2</code> - verify it after downloading. If it does not match, the copy has been modified; do not open it. The official version will never ask you to install plugins or pop up downloads for other software.</p></div>
+<footer>
+PDF Studio by <a href="/">Hutu Labs</a>, free to use. Built on the open-source PDF.js (Mozilla, Apache-2.0) and pdf-lib (MIT) - thanks to the open-source community.<br>
+Questions and feedback: <a href="mailto:founder@hutulabs.dpdns.org">founder@hutulabs.dpdns.org</a> - (c) 2026 Hutu Labs
+</footer>
+</main>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/pdf-sw.js")}</script>
+</body>
+</html>
