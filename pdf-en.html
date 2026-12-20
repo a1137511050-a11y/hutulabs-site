@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF Studio - Free Online PDF Editor, No Uploads | Hutu Labs</title>
 <link rel="manifest" href="/pdf-manifest.json">
@@ -53,8 +56,11 @@ footer{margin-top:56px;color:#888;font-size:14px;line-height:1.7}
 <li>Straighten rotated pages before editing so coordinates line up.</li>
 </ul>
 
-<h2>Security and tamper protection</h2>
-<div class="card"><p style="margin:0">This tool is hardened: the page is locked down with a Content Security Policy that forbids connecting to any external server, and the core code is obfuscated. Download only from official channels: this page, the Microsoft Store, and the official itch.io page. The offline file PDF-Studio.html has SHA-256 checksum <code style="word-break:break-all">5f23670a90ec99278c0a73b068c8b10511aa4388d26818144327b4ff276780d2</code> - verify it after downloading. If it does not match, the copy has been modified; do not open it. The official version will never ask you to install plugins or pop up downloads for other software.</p></div>
+<h2>Download the offline version</h2>
+<div class="card"><p style="margin:0 0 12px">This site offers the online version only - just open and use it. For offline use, download from official channels:</p>
+<p style="margin:0"><a class="btn" href="https://hutulabs.itch.io/pdf-studio">Download on itch.io</a> <a class="btn" href="https://hutulabs.gumroad.com/l/xyqpxl">Download on Gumroad</a></p>
+<p style="margin:12px 0 0">Microsoft Store version (Hutu PDF Studio) is under review; link will be added here once live.</p></div>
+<h2>Security</h2><div class="card"><p style="margin:0">This tool is hardened: the page is locked down with a Content Security Policy that forbids connecting to any external server, and the core code is obfuscated. Download only from official channels: this page, the Microsoft Store, and the official itch.io page. The offline file PDF-Studio.html has SHA-256 checksum <code style="word-break:break-all">5f23670a90ec99278c0a73b068c8b10511aa4388d26818144327b4ff276780d2</code> - verify it after downloading. If it does not match, the copy has been modified; do not open it. The official version will never ask you to install plugins or pop up downloads for other software.</p></div>
 <footer>
 PDF Studio by <a href="/">Hutu Labs</a>, free to use. Built on the open-source PDF.js (Mozilla, Apache-2.0) and pdf-lib (MIT) - thanks to the open-source community.<br>
 Questions and feedback: <a href="mailto:founder@hutulabs.dpdns.org">founder@hutulabs.dpdns.org</a> - (c) 2026 Hutu Labs
