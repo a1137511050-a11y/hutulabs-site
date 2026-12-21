@@ -18,7 +18,7 @@ h1{font-size:clamp(38px,7vw,60px);letter-spacing:-.04em;line-height:1.05;margin:
 .amount{display:block;text-align:center;padding:20px 10px;border:1px solid #d9dee3;border-radius:16px;text-decoration:none;color:#17202a;font-size:26px;font-weight:800}.amount small{display:block;font-size:13px;font-weight:600;color:#66727e;margin-top:5px}.amount:hover{border-color:#0f766e;background:#f0faf8}
 .custom{display:block;text-align:center;margin-top:14px;padding:15px;border-radius:999px;background:#17202a;color:#fff;text-decoration:none;font-weight:750}
 .note{color:#66727e;line-height:1.65}.alt{margin-top:22px;color:#52606d}.alt a{color:#0f766e;font-weight:700}footer{color:#7a8591;font-size:14px;margin-top:34px}
-@media(max-width:560px){.amounts{grid-template-columns:1fr}.amount{padding:15px}}
+@media(max-width:680px){.amounts{grid-template-columns:repeat(2,1fr)}.amount{padding:15px}}
 </style>
 </head>
 <body><div class="wrap">
@@ -27,13 +27,13 @@ h1{font-size:clamp(38px,7vw,60px);letter-spacing:-.04em;line-height:1.05;margin:
 <p class="lead">Our tools are free and run privately on your device. If one saved you time, choose an amount below. You will go straight to secure checkout — no extra product page.</p>
 <section class="card">
 <div class="amounts">
-<a class="amount" href="https://hutulabs.gumroad.com/l/xyqpxl?price=3&amp;wanted=true">$3<small>Thank you</small></a>
 <a class="amount" href="https://hutulabs.gumroad.com/l/xyqpxl?price=5&amp;wanted=true">$5<small>Most common</small></a>
 <a class="amount" href="https://hutulabs.gumroad.com/l/xyqpxl?price=10&amp;wanted=true">$10<small>Extra support</small></a>
+<a class="amount" href="https://hutulabs.gumroad.com/l/xyqpxl?price=100&amp;wanted=true">$100<small>Big support</small></a>
 </div>
-<a class="custom" href="https://hutulabs.gumroad.com/l/xyqpxl">Choose another amount</a>
-<p class="note">Payment is handled securely by Gumroad. Sponsorship is optional, and the offline PDF Studio is included at any amount, including $0.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><input id="customAmount" type="number" min="1" step="1" inputmode="decimal" placeholder="Custom amount in USD · 自定义金额" style="flex:1;min-width:210px;border:1px solid #d7dde2;border-radius:999px;padding:14px 18px;font-size:16px"><button id="customButton" type="button" style="border:0;border-radius:999px;padding:14px 22px;background:#17202a;color:#fff;font-weight:750;cursor:pointer">Sponsor custom amount</button></div><p class="note" id="customMsg"></p>
+<p class="note">Pay securely by card, PayPal, Apple Pay or Google Pay where available. Payment is handled by Gumroad. Sponsorship is optional, and the offline PDF Studio is included at any amount, including $0.</p>
 <p class="alt">Prefer itch.io? <a href="https://hutulabs.itch.io/pdf-studio">Sponsor on itch.io</a>.</p>
 </section>
 <footer>© 2026 Hutu Labs · <a href="/">Home</a> · <a href="/tools.html">Tools</a> · <a href="/pdf.html">PDF工作室</a></footer>
-</div></body></html>
+</div><script>document.getElementById('customButton').addEventListener('click',function(){var v=Number(document.getElementById('customAmount').value);if(!Number.isFinite(v)||v<1){document.getElementById('customMsg').textContent='Enter an amount of at least $1.';return}location.href='https://hutulabs.gumroad.com/l/xyqpxl?price='+encodeURIComponent(v)+'&wanted=true';});</script></body></html>
