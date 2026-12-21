@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free private mini tools — Hutu Labs</title>
+<meta name="description" content="Free browser tools that run locally: CSV cleaner, text counter and deduplicator, JSON formatter, password generator and timestamp converter.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;background:#f7f8f5}
+a{color:inherit}.wrap{max-width:920px;margin:auto;padding:0 24px 56px}header{display:flex;justify-content:space-between;padding:24px 0}.logo{font-weight:800;text-decoration:none}.logo span{color:#0f766e}
+h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.04em;line-height:1.05;margin:36px 0 12px}.lead{color:#52606d;font-size:18px;line-height:1.65;max-width:680px}
+.tool{background:#fff;border:1px solid #e3e7e4;border-radius:20px;padding:26px;margin:18px 0}.tool h2{margin:0 0 6px;font-size:23px}.tool p{color:#5b6672;line-height:1.6;margin:0 0 16px}
+textarea,input{width:100%;border:1px solid #d7dde2;border-radius:12px;padding:13px 14px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fbfcfb;color:#17202a}textarea{min-height:150px;resize:vertical}input{font-family:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}button{border:0;border-radius:999px;padding:10px 16px;background:#17202a;color:#fff;font-weight:650;cursor:pointer}button.secondary{background:#edf2f1;color:#17202a}button:hover{opacity:.88}
+.stats{display:flex;gap:18px;flex-wrap:wrap;color:#52606d;margin-top:12px}.stats b{color:#17202a}.msg{color:#0f766e;font-weight:650}.small{font-size:13px;color:#7a8591}
+footer{color:#7a8591;font-size:14px;padding-top:18px}footer a{text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body><div class="wrap">
+<header><a class="logo" href="/">Hutu <span>Labs</span></a><a href="/pdf-en.html">PDF Studio</a></header>
+<h1>Free mini tools.</h1>
+<p class="lead">Everything below runs locally in your browser. Nothing is uploaded, saved or tracked by these tools.</p>
+
+<section class="tool" id="csv">
+<h2>CSV cleaner · CSV清洗</h2>
+<p>Paste CSV text to trim spaces, remove blank rows and remove exact duplicate rows. Download the cleaned result.</p>
+<textarea id="csvIn" placeholder="name,email&#10;Ada,ada@example.com&#10;Ada,ada@example.com"></textarea>
+<div class="row"><button onclick="cleanCsv()">Clean CSV</button><button class="secondary" onclick="downloadText('cleaned.csv',document.getElementById('csvOut').value)">Download result</button><span class="msg" id="csvMsg"></span></div>
+<textarea id="csvOut" placeholder="Cleaned CSV appears here" style="margin-top:12px"></textarea>
+</section>
+
+<section class="tool" id="text">
+<h2>Text counter &amp; deduplicator · 字数统计与文本去重</h2>
+<p>Count characters, Chinese characters, words and lines. Remove duplicate lines while keeping the first copy.</p>
+<textarea id="textIn" placeholder="Paste text here…" oninput="countText()"></textarea>
+<div class="stats" id="textStats"><span>Characters <b>0</b></span><span>Chinese <b>0</b></span><span>Words <b>0</b></span><span>Lines <b>0</b></span></div>
+<div class="row"><button onclick="dedupeText()">Remove duplicate lines</button><button class="secondary" onclick="copyText('textIn')">Copy text</button><span class="msg" id="textMsg"></span></div>
+</section>
+
+<section class="tool" id="json">
+<h2>JSON formatter · JSON格式化</h2>
+<p>Validate, pretty-print or minify JSON without sending it anywhere.</p>
+<textarea id="jsonIn" placeholder='{"hello":"world"}'></textarea>
+<div class="row"><button onclick="formatJson(2)">Format</button><button class="secondary" onclick="formatJson(0)">Minify</button><button class="secondary" onclick="copyText('jsonIn')">Copy</button><span class="msg" id="jsonMsg"></span></div>
+</section>
+
+<section class="tool" id="password">
+<h2>Password generator · 密码生成器</h2>
+<p>Generate a strong password with your browser’s cryptographic random generator.</p>
+<div class="row"><label>Length <input id="pwLen" type="number" min="8" max="64" value="20" style="width:90px"></label><button onclick="makePassword()">Generate</button><button class="secondary" onclick="copyText('pwOut')">Copy</button></div>
+<input id="pwOut" readonly style="margin-top:12px" placeholder="Your password appears here">
+</section>
+
+<section class="tool" id="time">
+<h2>Timestamp converter · 时间戳转换</h2>
+<p>Convert Unix seconds or milliseconds to local and UTC time.</p>
+<input id="tsIn" inputmode="numeric" placeholder="Example: 1797844008">
+<div class="row"><button onclick="convertTs()">Convert</button><button class="secondary" onclick="nowTs()">Use current time</button></div>
+<div class="stats" id="tsOut"></div>
+</section>
+
+<p class="small">Need a tool for your own Excel, CSV or document workflow? <a href="mailto:founder@hutulabs.dpdns.org?subject=Custom%20automation%20tool">Email Hutu Labs</a>.</p>
+<footer>© 2026 Hutu Labs · <a href="/">Home</a> · <a href="/pdf.html">PDF工作室</a></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function cleanCsv(){
+ const rows=$('csvIn').value.split(/\r?\n/).map(r=>r.split(',').map(c=>c.trim()).join(',')).filter(r=>r.replace(/,/g,'').trim());
+ const seen=new Set(),out=[];
+ for(const r of rows){if(!seen.has(r)){seen.add(r);out.push(r)}}
+ $('csvOut').value=out.join('\n');
+ $('csvMsg').textContent=rows.length?`Kept ${out.length} of ${rows.length} rows.`:'Paste CSV first.';
+}
+function downloadText(name,text){
+ if(!text){return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+}
+function countText(){
+ const t=$('textIn').value;
+ const chinese=(t.match(/[\u3400-\u9fff]/g)||[]).length;
+ const words=(t.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[]).length;
+ const lines=t?t.split(/\r?\n/).length:0;
+ $('textStats').innerHTML=`<span>Characters <b>${t.length}</b></span><span>Chinese <b>${chinese}</b></span><span>Words <b>${words}</b></span><span>Lines <b>${lines}</b></span>`;
+}
+function dedupeText(){
+ const lines=$('textIn').value.split(/\r?\n/),seen=new Set(),out=[];
+ for(const line of lines){const key=line.trim();if(key&&seen.has(key))continue;seen.add(key);out.push(line)}
+ $('textIn').value=out.join('\n');countText();$('textMsg').textContent=`Removed ${lines.length-out.length} duplicate lines.`;
+}
+async function copyText(id){
+ const el=$(id);if(!el.value)return;
+ try{await navigator.clipboard.writeText(el.value)}catch(e){el.select();document.execCommand('copy')}
+}
+function formatJson(space){
+ try{const obj=JSON.parse($('jsonIn').value);$('jsonIn').value=JSON.stringify(obj,null,space);$('jsonMsg').textContent='Valid JSON.'}
+ catch(e){$('jsonMsg').textContent='Invalid JSON: '+e.message}
+}
+function makePassword(){
+ const len=Math.max(8,Math.min(64,parseInt($('pwLen').value)||20));
+ const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*()-_=+';
+ const bytes=new Uint32Array(len);crypto.getRandomValues(bytes);
+ $('pwOut').value=[...bytes].map(n=>chars[n%chars.length]).join('');
+}
+function convertTs(){
+ let n=Number($('tsIn').value.trim());if(!Number.isFinite(n)||!n){$('tsOut').textContent='Enter a valid timestamp.';return}
+ if(Math.abs(n)<100000000000)n*=1000;
+ const d=new Date(n);
+ $('tsOut').innerHTML=`<span>Local <b>${d.toLocaleString()}</b></span><span>UTC <b>${d.toISOString()}</b></span>`;
+}
+function nowTs(){$('tsIn').value=Math.floor(Date.now()/1000);convertTs()}
+makePassword();nowTs();
+</script>
+</body></html>

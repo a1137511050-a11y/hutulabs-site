@@ -4,50 +4,39 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hutu Labs — Practical AI Tools & Content</title>
-<meta name="description" content="Hutu Labs is a one-person studio building practical AI tools and publishing tested AI and health content.">
+<title>Hutu Labs — Practical tools, privately run</title>
+<meta name="description" content="Free private browser tools from Hutu Labs: PDF Studio, text and CSV utilities, manuscript checks, and custom offline automation.">
 <style>
-body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;color:#1a1a1a;background:#fafafa}
-main{max-width:760px;margin:0 auto;padding:64px 24px}
-h1{font-size:42px;margin:0 0 8px}
-.tag{font-size:19px;color:#444;margin:0 0 40px}
-h2{font-size:22px;margin:36px 0 10px}
-p,li{font-size:16px;line-height:1.65;color:#333}
-a{color:#0b5fff;text-decoration:none}
-a:hover{text-decoration:underline}
-.card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:20px 24px;margin:16px 0}
-footer{margin-top:56px;color:#888;font-size:14px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;background:#f7f8f5}
+a{color:inherit;text-decoration:none}.wrap{max-width:1040px;margin:auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}.logo{font-weight:800;letter-spacing:.02em}.logo span{color:#0f766e}
+nav{display:flex;gap:22px;font-size:14px;color:#5b6672}nav a:hover{color:#0f766e}
+.hero{padding:64px 0 44px;max-width:760px}.eyebrow{color:#0f766e;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.02;letter-spacing:-.04em;margin:16px 0}.hero p{font-size:19px;line-height:1.65;color:#52606d;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:12px 18px;border-radius:999px;background:#17202a;color:#fff;font-weight:650}.btn.secondary{background:#fff;color:#17202a;border:1px solid #d9dee3}.btn:hover{transform:translateY(-1px)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:12px 0 36px}.card{background:#fff;border:1px solid #e3e7e4;border-radius:20px;padding:26px;min-height:190px;display:flex;flex-direction:column}
+.card:hover{border-color:#9fcac4;box-shadow:0 12px 32px rgba(23,32,42,.06)}.tag{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#0f766e}
+.card h2{font-size:24px;margin:12px 0 8px;letter-spacing:-.02em}.card p{color:#5b6672;line-height:1.65;margin:0}.card .go{margin-top:auto;padding-top:22px;font-weight:700;color:#0f766e}
+.updates{display:flex;justify-content:space-between;gap:24px;border-top:1px solid #dfe4e1;padding:26px 0;color:#5b6672;line-height:1.6}.updates strong{color:#17202a}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 0 42px;color:#7a8591;font-size:14px}footer a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){nav{gap:14px}.hero{padding:40px 0 30px}.grid{grid-template-columns:1fr}.card{min-height:0}.updates{display:block}}
 </style>
 </head>
-<body>
-<main>
-<h1>Hutu Labs</h1>
-<p class="tag">Practical AI tools and content, tested — not preached.</p>
-
-<p>Hutu Labs is a one-person studio run by Zhang Ha. We build small, useful AI tools and publish daily content on AI tools that actually save time, plus sleep, strength and longevity.</p>
-
-<h2>What we build</h2>
-<div class="card">
-<p><strong><a href="https://github.com/a1137511050-a11y/zh-manuscript-check">zh-manuscript-check</a></strong> — an open-source CLI that checks long Chinese manuscripts for consistency: missing or duplicate chapters, chapter length outliers, repeated passages, and punctuation and layout hygiene. Zero dependencies, MIT licensed.</p>
-</div>
-<div class="card">
-<p><strong><a href="/pdf.html">PDF Studio （PDF工作室）</a></strong> — a free PDF editor that runs entirely in your browser: edit text, remove images, erase regions, permanently redact sensitive content, merge and delete pages. Your files never leave your computer. No upload, no signup.</p>
-</div>
-<div class="card">
-<p><strong>AI &amp; health content</strong> — daily tested notes on AI tools, sleep, strength training and longevity, published in English on <a href="https://x.com/hutu42554967">X (@hutu42554967)</a> and in Chinese on WeChat and Toutiao.</p>
-</div>
-
-<h2>How we use AI</h2>
-<p>AI is in our daily workflow: research, drafting, manuscript consistency checks, and content production. We are expanding into Grok for research, writing assistance and API-based tooling for our publishing pipeline.</p>
-
-<h2>Contact</h2>
-<p>Founder: Zhang Ha<br>
-Email: <a href="mailto:founder@hutulabs.dpdns.org">founder@hutulabs.dpdns.org</a><br>
-GitHub: <a href="https://github.com/a1137511050-a11y">github.com/a1137511050-a11y</a></p>
-
-<footer>© 2026 Hutu Labs. Bootstrapped, independent.</footer>
-</main>
-</body>
-</html>
+<body><div class="wrap">
+<header><a class="logo" href="/">Hutu <span>Labs</span></a><nav><a href="/tools.html">Tools</a><a href="/pdf-en.html">PDF Studio</a><a href="https://github.com/a1137511050-a11y">GitHub</a><a href="mailto:founder@hutulabs.dpdns.org">Contact</a></nav></header>
+<section class="hero">
+<div class="eyebrow">Small tools · Private by design</div>
+<h1>Useful tools that run on your device.</h1>
+<p>No uploads. No accounts. Just fast, focused utilities for documents, text, spreadsheets and manuscripts.</p>
+<div class="actions"><a class="btn" href="/tools.html">Open free tools</a><a class="btn secondary" href="/pdf.html">PDF工作室</a></div>
+</section>
+<section class="grid">
+<a class="card" href="/pdf-en.html"><span class="tag">Featured</span><h2>PDF Studio</h2><p>Edit text, remove images, redact sensitive areas, merge and delete pages — entirely in your browser.</p><span class="go">Open PDF Studio →</span></a>
+<a class="card" href="/tools.html"><span class="tag">Free mini tools</span><h2>Everyday utilities</h2><p>Clean CSV rows, count and deduplicate text, format JSON, generate passwords and convert timestamps.</p><span class="go">Use the tools →</span></a>
+<a class="card" href="https://github.com/a1137511050-a11y/zh-manuscript-check"><span class="tag">Open source</span><h2>Manuscript Check</h2><p>Check long Chinese manuscripts for missing chapters, repeated passages, layout problems and consistency issues.</p><span class="go">View on GitHub →</span></a>
+<a class="card" href="mailto:founder@hutulabs.dpdns.org?subject=Custom%20automation%20tool"><span class="tag">Custom build</span><h2>Excel &amp; CSV automation</h2><p>Have a repetitive spreadsheet job? We build a small offline tool around your workflow, so private data stays with you.</p><span class="go">Describe your workflow →</span></a>
+</section>
+<section class="updates"><div><strong>Latest</strong> · Dec 22, 2026</div><div>Free mini tools added. PDF Studio is available in Chinese and English, with offline editions on itch.io and Gumroad.</div></section>
+<footer><span>© 2026 Hutu Labs · Independent, bootstrapped.</span><span><a href="mailto:founder@hutulabs.dpdns.org">founder@hutulabs.dpdns.org</a></span></footer>
+</div></body></html>
