@@ -1,48 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hutu Labs — Practical tools, privately run</title>
-<meta name="description" content="Free private browser tools from Hutu Labs: PDF Studio, text and CSV utilities, manuscript checks, and custom offline automation.">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:#17202a;background:#f7f8f5}
-a{color:inherit;text-decoration:none}.wrap{max-width:1040px;margin:auto;padding:0 24px}
-header{display:flex;justify-content:space-between;align-items:center;padding:24px 0}.logo{font-weight:800;letter-spacing:.02em}.logo span{color:#0f766e}
-nav{display:flex;gap:22px;font-size:14px;color:#5b6672}nav a:hover{color:#0f766e}
-.hero{padding:64px 0 44px;max-width:760px}.eyebrow{color:#0f766e;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-h1{font-size:clamp(40px,7vw,68px);line-height:1.02;letter-spacing:-.04em;margin:16px 0}.hero p{font-size:19px;line-height:1.65;color:#52606d;margin:0}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:12px 18px;border-radius:999px;background:#17202a;color:#fff;font-weight:650}.btn.secondary{background:#fff;color:#17202a;border:1px solid #d9dee3}.btn:hover{transform:translateY(-1px)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:12px 0 36px}.card{background:#fff;border:1px solid #e3e7e4;border-radius:20px;padding:26px;min-height:190px;display:flex;flex-direction:column}
-.card:hover{border-color:#9fcac4;box-shadow:0 12px 32px rgba(23,32,42,.06)}.tag{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#0f766e}
-.card h2{font-size:24px;margin:12px 0 8px;letter-spacing:-.02em}.card p{color:#5b6672;line-height:1.65;margin:0}.card .go{margin-top:auto;padding-top:22px;font-weight:700;color:#0f766e}
-.updates{display:flex;justify-content:space-between;gap:24px;border-top:1px solid #dfe4e1;padding:26px 0;color:#5b6672;line-height:1.6}.updates strong{color:#17202a}
-footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 0 42px;color:#7a8591;font-size:14px}footer a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:700px){nav{gap:14px}.hero{padding:40px 0 30px}.grid{grid-template-columns:1fr}.card{min-height:0}.updates{display:block}}
-</style>
+<title>Hutu Labs — 免费本地工具，文件不上传</title>
+<meta name="description" content="Hutu Labs 免费本地工具：PDF工作室在线编辑PDF、图片批量处理包压到指定KB，及CSV合并去重清洗、字数统计、JSON格式化等小工具。全部在你的设备上运行，文件不上传。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hutulabs.top/">
-<meta property="og:type" content="website"><meta property="og:title" content="Hutu Labs — Practical tools, privately run"><meta property="og:description" content="Free private browser tools from Hutu Labs: PDF Studio, CSV cleaner, text counter, JSON formatter, password generator, timestamp converter and custom offline automation."><meta property="og:url" content="https://hutulabs.top/"><meta property="og:site_name" content="Hutu Labs">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Hutu Labs — Practical tools, privately run"><meta name="twitter:description" content="Free private browser tools from Hutu Labs: PDF Studio, CSV cleaner, text counter, JSON formatter, password generator, timestamp converter and custom offline automation.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Hutu Labs", "url": "https://hutulabs.top/", "description": "Free private browser tools from Hutu Labs: PDF Studio, CSV cleaner, text counter, JSON formatter, password generator, timestamp converter and custom offline automation.", "publisher": {"@type": "Organization", "name": "Hutu Labs", "url": "https://hutulabs.top/"}}</script>
+<link rel="alternate" hreflang="zh-CN" href="https://hutulabs.top/">
+<link rel="alternate" hreflang="en" href="https://hutulabs.top/en.html">
+<link rel="alternate" hreflang="x-default" href="https://hutulabs.top/">
+<meta property="og:type" content="website"><meta property="og:title" content="Hutu Labs — 免费本地工具，文件不上传"><meta property="og:description" content="PDF编辑、图片批量压缩到指定KB、CSV清洗等工具，全部本地运行，文件不上传。"><meta property="og:url" content="https://hutulabs.top/"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Hutu Labs">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Hutu Labs — 免费本地工具，文件不上传"><meta name="twitter:description" content="PDF编辑、图片批量压缩到指定KB、CSV清洗等工具，全部本地运行，文件不上传。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hutu Labs","url":"https://hutulabs.top/","inLanguage":"zh-CN","description":"免费本地工具，全部在你的设备上运行，文件不上传。","publisher":{"@type":"Organization","name":"Hutu Labs","url":"https://hutulabs.top/","email":"founder@hutulabs.top"}}</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17202a;--muted:#5b6672;--line:#e5e9e7;--accent:#0f766e;--accent-soft:#eef7f5;--bg:#fff}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.logo{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center;font-size:15px;color:var(--muted)}
+nav a{text-decoration:none;padding:8px 2px}
+nav a:hover{color:var(--accent)}
+.lang{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink);min-height:36px}
+.lang:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:72px 0 56px;text-align:center}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(36px,6.5vw,58px);line-height:1.12;letter-spacing:-.02em;margin:18px auto 16px;max-width:720px}
+.hero p{font-size:18px;line-height:1.7;color:var(--muted);margin:0 auto;max-width:600px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;font-size:16px}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid #d9dee3}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:not(.secondary):hover{background:var(--accent);color:#fff}
+section{padding:8px 0 40px}
+h2.sec{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:24px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;background:#fff}
+.card:hover{border-color:#b9d8d3}
+.tag{align-self:flex-start;font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px}
+.card h3{font-size:24px;margin:14px 0 8px;letter-spacing:-.01em}
+.card p{color:var(--muted);line-height:1.7;margin:0;font-size:16px}
+.card .links{margin-top:auto;padding-top:22px;display:flex;gap:18px;flex-wrap:wrap}
+.card .links a{font-weight:700;color:var(--accent);text-decoration:none;padding:6px 0}
+.card .links a:hover{text-decoration:underline;text-underline-offset:3px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini a{border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;background:#fff}
+.mini a:hover{border-color:#b9d8d3}
+.mini b{display:block;font-size:16px;margin-bottom:5px}
+.mini span{color:var(--muted);font-size:14px;line-height:1.55}
+.mini b span,.mini .go span{color:inherit;font-size:inherit}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px 0 8px}
+.why div{padding:4px 2px}
+.why b{display:block;font-size:17px;margin-bottom:6px}
+.why p{color:var(--muted);line-height:1.65;margin:0;font-size:15px}
+.sponsor{border-top:1px solid var(--line);margin-top:24px;padding:32px 0 8px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.sponsor p{color:var(--muted);line-height:1.65;margin:6px 0 0;max-width:560px}
+.sponsor b{font-size:19px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:24px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7a8591;font-size:14px}
+footer a{color:var(--muted)}
+@media(max-width:720px){
+ .wrap{padding:0 18px}
+ nav{gap:12px;font-size:14px}
+ nav .hide-m{display:none}
+ .hero{padding:44px 0 40px;text-align:left}
+ .hero p{margin:0}
+ .actions{justify-content:flex-start}
+ .grid,.mini,.why{grid-template-columns:1fr}
+ .card{padding:22px}
+}
+</style>
 </head>
-<body><div class="wrap">
-<header><a class="logo" href="/">Hutu <span>Labs</span></a><nav><a href="/tools.html">Tools</a><a href="/pdf-en.html">PDF Studio</a><a href="https://github.com/a1137511050-a11y">GitHub</a><a href="/support.html">Support</a><a href="mailto:founder@hutulabs.top">Contact</a></nav></header>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/">Hutu <span>Labs</span></a>
+  <nav>
+    <a href="/tools.html">全部工具</a>
+    <a class="hide-m" href="/support.html">赞助</a>
+    <a class="hide-m" href="mailto:founder@hutulabs.top">联系</a>
+    <a class="lang" href="/en.html" hreflang="en" lang="en">EN</a>
+  </nav>
+</header>
+
 <section class="hero">
-<div class="eyebrow">Small tools · Private by design</div>
-<h1>Useful tools that run on your device.</h1>
-<p>No uploads. No accounts. Just fast, focused utilities for documents, text, spreadsheets and manuscripts.</p>
-<div class="actions"><a class="btn" href="/tools.html">Open free tools</a><a class="btn secondary" href="/pdf.html">PDF工作室</a></div>
+  <div class="eyebrow">本地运行 · 不上传 · 不用注册</div>
+  <h1>免费本地工具，<br>文件不上传。</h1>
+  <p>改 PDF、压图片、清洗表格，全部在你自己的浏览器里完成。关掉页面，不留数据，断网也能用。</p>
+  <div class="actions">
+    <a class="btn" href="/pdf.html">免费打开 PDF 工作室</a>
+    <a class="btn secondary" href="/tools.html">看全部工具</a>
+  </div>
 </section>
-<section class="grid">
-<a class="card" href="/pdf-en.html"><span class="tag">Featured</span><h2>PDF Studio</h2><p>Edit text, remove images, redact sensitive areas, merge and delete pages — entirely in your browser.</p><span class="go">Open PDF Studio →</span></a>
-<a class="card" href="/tools.html"><span class="tag">Free mini tools</span><h2>Everyday utilities</h2><p>Clean CSV rows, count and deduplicate text, format JSON, generate passwords and convert timestamps.</p><span class="go">Use the tools →</span></a>
-<a class="card" href="https://github.com/a1137511050-a11y/zh-manuscript-check"><span class="tag">Open source</span><h2>Manuscript Check</h2><p>Check long Chinese manuscripts for missing chapters, repeated passages, layout problems and consistency issues.</p><span class="go">View on GitHub →</span></a>
-<a class="card" href="mailto:founder@hutulabs.top?subject=Custom%20automation%20tool"><span class="tag">Custom build</span><h2>Excel &amp; CSV automation</h2><p>Have a repetitive spreadsheet job? We build a small offline tool around your workflow, so private data stays with you.</p><span class="go">Describe your workflow →</span></a>
+
+<section>
+  <h2 class="sec">主推产品</h2>
+  <div class="grid">
+    <article class="card">
+      <span class="tag">免费在线版</span>
+      <h3>PDF 工作室</h3>
+      <p>改文字、删图片、擦水印印章、合并删页。敏感内容彻底清除，连文字层一起删，不是盖住。合同、审计、投标文件不用传陌生服务器。</p>
+      <div class="links">
+        <a href="/pdf.html">中文版打开 →</a>
+        <a href="/pdf-en.html">English →</a>
+        <a href="https://hutulabs.itch.io/pdf-studio">离线版 itch</a>
+        <a href="https://hutulabs.gumroad.com/l/xyqpxl">离线版 Gumroad</a>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag">新品</span>
+      <h3>图片批量处理包</h3>
+      <p>批量把图片压到指定 KB（20/50/100/200/500），报名、签证、证件照不再被大小卡住。还能改尺寸、转格式、加水印、批量改名，打包 ZIP 下载。重编码自动剥离 EXIF 定位。</p>
+      <div class="links">
+        <a href="/image-tool.html">免费在线预览 →</a>
+        <a href="https://hutulabs.itch.io/image-batch-tool">itch 0美元起 →</a>
+        <a href="https://hutulabs.gumroad.com/l/edwhwv">Gumroad $5.99 →</a>
+      </div>
+    </article>
+  </div>
 </section>
-<section class="updates"><div><strong>Support Hutu Labs · 赞助我们</strong></div><div>These tools are free. If one saved you time, you can <a href="/support.html" style="color:#0f766e;font-weight:700">sponsor future development</a> in a few clicks — choose $1, $3, $5, $10, $100 or a custom amount.</div></section>
-<section class="updates"><div><strong>Latest</strong> · Dec 22, 2026</div><div>Free mini tools added. PDF Studio is available in Chinese and English, with offline editions on itch.io and Gumroad.</div></section>
-<footer><span>© 2026 Hutu Labs · Independent, bootstrapped.</span><span><a href="mailto:founder@hutulabs.top">founder@hutulabs.top</a></span></footer>
-</div></body></html>
+
+<section>
+  <h2 class="sec">免费小工具</h2>
+  <div class="mini">
+    <a href="/csv-cleaner.html"><b>CSV 合并去重清洗</b><span>多表按表头合并、去重清洗，免费版限500行，文件不上传。</span></a>
+    <a href="/text-counter.html"><b>字数统计与去重</b><span>中英字数、行数一目了然，一键删重复行。</span></a>
+    <a href="/json-formatter.html"><b>JSON 格式化</b><span>格式化、校验、压缩，数据不离开浏览器。</span></a>
+    <a href="/password-generator.html"><b>强密码生成器</b><span>浏览器加密随机生成，不上传不保存。</span></a>
+    <a href="/timestamp-converter.html"><b>时间戳转换</b><span>Unix 秒/毫秒与本地、UTC 时间互转。</span></a>
+    <a href="/tools.html"><b>全部工具 →</b><span>一份清单看全，点开直接用。</span></a>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">为什么本地处理</h2>
+  <div class="why">
+    <div><b>文件不上传</b><p>处理全在你的设备上，服务器看不到你的文件，也无从留存。</p></div>
+    <div><b>断网可用</b><p>页面打开后断网照样干活，离线版单文件双击即用。</p></div>
+    <div><b>不用注册</b><p>不建账号、不装软件、不订阅。打开就用，用完就走。</p></div>
+  </div>
+</section>
+
+<section class="sponsor">
+  <div>
+    <b>赞助 Hutu Labs</b>
+    <p>工具免费，靠赞助和离线版维持更新。帮你省了时间的话，欢迎赞助，金额自己定。</p>
+  </div>
+  <a class="btn secondary" href="/support.html">去赞助</a>
+</section>
+
+<footer>
+  <span>© 2026 Hutu Labs · 独立开发</span>
+  <span><a href="mailto:founder@hutulabs.top">founder@hutulabs.top</a> · <a href="https://github.com/a1137511050-a11y">GitHub</a> · <a href="/privacy.html">隐私</a></span>
+</footer>
+</div>
+</body>
+</html>
