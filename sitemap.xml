@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hutulabs.top/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://hutulabs.top/tools.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://hutulabs.top/pdf.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://hutulabs.top/pdf-en.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://hutulabs.top/csv-cleaner.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://hutulabs.top/text-counter.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://hutulabs.top/json-formatter.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://hutulabs.top/password-generator.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://hutulabs.top/timestamp-converter.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://hutulabs.top/support.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://hutulabs.top/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/en.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/tools.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/tools-en.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/image-tool.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/image-tool-en.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/pdf.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/pdf-en.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/csv-cleaner.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/csv-cleaner-en.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/text-counter.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/json-formatter.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/password-generator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/timestamp-converter.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://hutulabs.top/support.html</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>
