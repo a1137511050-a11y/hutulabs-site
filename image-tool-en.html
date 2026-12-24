@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress Image to 100KB Online Free Preview — No Upload | Hutu Labs</title>
+<meta name="description" content="Free preview: compress an image to an exact target size (20/50/100/200/500 KB) for application, visa and ID-photo uploads. Processed locally in your browser, no upload. Download the clean file and batch-process with the full version.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hutulabs.top/image-tool-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://hutulabs.top/image-tool.html">
+<link rel="alternate" hreflang="en" href="https://hutulabs.top/image-tool-en.html">
+<link rel="alternate" hreflang="x-default" href="https://hutulabs.top/image-tool.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Compress Image to 100KB Online Free Preview — No Upload | Hutu Labs"><meta property="og:description" content="Free preview: compress an image to an exact target size (20/50/100/200/500 KB) for application, visa and ID-photo uploads. Processed locally in your browser, no upload. Download the clean file and batch-process with the full version."><meta property="og:url" content="https://hutulabs.top/image-tool-en.html"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Hutu Labs">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Compress Image to 100KB Online Free Preview — No Upload | Hutu Labs"><meta name="twitter:description" content="Free preview: compress an image to an exact target size (20/50/100/200/500 KB) for application, visa and ID-photo uploads. Processed locally in your browser, no upload. Download the clean file and batch-process with the full version.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compress Image to 100KB Online Free Preview — No Upload","url":"https://hutulabs.top/image-tool-en.html","inLanguage":"en","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Hutu Labs","url":"https://hutulabs.top/","email":"founder@hutulabs.top"}}</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17202a;--muted:#5b6672;--line:#e5e9e7;--accent:#0f766e;--accent2:#0b5e57;--accent-soft:#eef7f5;--bg:#fff;--err:#b91c1c;--ok:#15803d}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.logo{font-weight:800;font-size:18px;text-decoration:none}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center;font-size:15px;color:var(--muted)}
+nav a{text-decoration:none;padding:8px 2px}
+nav a:hover{color:var(--accent)}
+.lang{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--ink);min-height:36px}
+.lang:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:28px 0 8px;text-align:center}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.18;letter-spacing:-.02em;margin:14px auto 12px;max-width:720px}
+.hero p{font-size:17px;line-height:1.7;color:var(--muted);margin:0 auto;max-width:640px}
+.badge{display:inline-block;background:var(--accent-soft);color:var(--accent2);border:1px solid #bfe3dc;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:650;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:20px;padding:26px;margin:20px 0;background:#fff}
+#drop{border:2px dashed #b6c4d0;border-radius:16px;padding:36px 16px;text-align:center;cursor:pointer;background:#fbfcfd;transition:.15s}
+#drop.over{border-color:var(--accent);background:var(--accent-soft)}
+#drop .big{font-size:17px;font-weight:700}
+#drop .small{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.65;max-width:640px;margin-left:auto;margin-right:auto}
+h2{font-size:17px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px 22px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.field .hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55}
+select,input[type=number]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink);min-height:44px}
+input[type=range]{width:100%;min-height:32px}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+.row .fixed{flex:0 0 auto}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;cursor:pointer;min-height:32px}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.val{color:var(--accent2);font-weight:800;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer;min-height:42px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+button.primary{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer;min-height:50px}
+button.primary:hover{background:var(--accent2)}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+#status{font-size:14px;color:var(--muted);line-height:1.6}
+#status .err{color:var(--err);font-weight:650}
+#result{display:none}
+.previewBox{text-align:center;background:#f4f6f8;border:1px solid var(--line);border-radius:16px;padding:18px}
+.previewBox img{max-width:100%;max-height:460px;border-radius:8px;display:block;margin:0 auto}
+.stats{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:18px 0;text-align:center}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px;line-height:1.5;display:block;margin-top:3px}
+.arrow{color:var(--accent);font-size:22px;font-weight:800}
+.met{color:var(--ok);font-weight:800}
+.miss{color:var(--err);font-weight:700}
+.paywall{border:1px solid #bfe3dc;background:var(--accent-soft);border-radius:16px;padding:20px;margin-top:18px}
+.paywall b{font-size:17px}
+.paywall p{color:var(--muted);line-height:1.7;margin:8px 0 14px;font-size:15px}
+.paylinks{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid #d9dee3}
+.btn:hover{background:var(--accent);color:#fff}
+.btn.secondary:hover{border-color:var(--accent);color:var(--accent);background:#fff}
+.locked{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.locked button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:76px}
+.locked button:hover{border-color:#b9d8d3}
+.locked b{display:block;font-size:16px;margin-bottom:5px}
+.locked span{color:var(--muted);font-size:14px;line-height:1.55}
+.locktag{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.08em}
+.faq{padding:6px 0 10px}
+.faq h2{font-size:20px;margin:22px 0 6px}
+.faq h3{font-size:16px;margin:20px 0 6px}
+.faq p{color:var(--muted);line-height:1.75;margin:0;font-size:15px;max-width:760px}
+.sponsor{border-top:1px solid var(--line);margin-top:28px;padding:30px 0 8px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.sponsor p{color:var(--muted);line-height:1.65;margin:6px 0 0;max-width:560px}
+.sponsor b{font-size:19px}
+footer{border-top:1px solid var(--line);margin-top:28px;padding:24px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7a8591;font-size:14px}
+footer a{color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:20px;padding:28px;max-width:min(520px,92vw);color:var(--ink)}
+dialog::backdrop{background:rgba(23,32,42,.45)}
+dialog h2{font-size:20px;margin:0 0 10px}
+dialog p{color:var(--muted);line-height:1.7;margin:0 0 18px}
+dialog .close{background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-size:15px;cursor:pointer;min-height:46px}
+@media(max-width:720px){
+ .wrap{padding:0 18px}
+ nav{gap:12px;font-size:14px}
+ nav .hide-m{display:none}
+ .hero{text-align:left;padding-top:18px}
+ .hero p{margin:0}
+ .card{padding:20px}
+ .stats{grid-template-columns:1fr;gap:6px}
+ .arrow{transform:rotate(90deg)}
+ button.primary{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/en.html">Hutu <span>Labs</span></a>
+  <nav>
+    <a href="/tools-en.html">All tools</a>
+    <a class="hide-m" href="/support.html">Sponsor</a>
+    <a class="hide-m" href="mailto:founder@hutulabs.top">Contact</a>
+    <a class="lang" href="/image-tool.html">中文</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Free preview · Local processing · No upload</div>
+  <h1>Compress an image to an exact KB size,<br>preview the result free</h1>
+  <p>Application, visa and ID-photo portals love rejecting your image for being a few KB too big. Pick one image and a target size (20/50/100/200/500 KB or your own) — this page computes locally what size and dimensions you can reach, and shows a watermarked preview. Your image never leaves your device, and EXIF location data is stripped.</p>
+  <span class="badge">🔒 Works right in this page · Image never leaves your device · Free preview, paid clean download</span>
+</section>
+
+<div class="card">
+  <div id="drop" role="button" tabindex="0">
+    <div class="big">Drop one image here, or click to choose</div>
+    <div class="small">Supports JPG / PNG / WebP / GIF / BMP (whatever your browser can open); formats like HEIC are reported as unsupported. Limits: 50 MB / 100 megapixels per image. The free version previews one image at a time; batch processing is in the full version.</div>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" multiple hidden>
+</div>
+
+<div class="card">
+  <h2>Preview settings</h2>
+  <div class="field" style="margin-bottom:18px">
+    <label class="check"><input type="checkbox" id="optTargetOn" checked> Compress to target size (free preview)</label>
+    <div id="targetBox" style="margin-top:12px">
+      <div class="chips">
+        <button type="button" class="chip" data-kb="20">20 KB</button>
+        <button type="button" class="chip" data-kb="50">50 KB</button>
+        <button type="button" class="chip on" data-kb="100">100 KB</button>
+        <button type="button" class="chip" data-kb="200">200 KB</button>
+        <button type="button" class="chip" data-kb="500">500 KB</button>
+        <button type="button" class="chip" data-kb="custom">Custom</button>
+      </div>
+      <div class="row" id="customRow" style="margin-top:10px;display:none;max-width:260px">
+        <input type="number" id="optTargetCustom" min="5" max="10240" value="100" aria-label="custom KB">
+        <span class="fixed">KB</span>
+      </div>
+      <div class="hint">Uses 1 KB = 1000 bytes with ~2% headroom; quality is tuned automatically and dimensions reduced if needed. PNG converts to JPG when lossless cannot reach the target. If unreachable, the minimum achievable size is reported.</div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="field">
+      <label for="optFormat">Output format</label>
+      <select id="optFormat">
+        <option value="keep">Keep original</option>
+        <option value="jpeg">JPG</option>
+        <option value="png">PNG</option>
+        <option value="webp">WebP</option>
+      </select>
+      <div class="hint">GIF/BMP are saved as PNG. Transparency becomes white when converting to JPG.</div>
+    </div>
+    <div class="field">
+      <label for="optQuality">Compression quality <span class="val" id="qualityVal">80</span></label>
+      <input type="range" id="optQuality" min="10" max="100" value="80">
+      <div class="hint">Used for the preview when no target size is set. Applies to JPG / WebP; PNG is lossless.</div>
+    </div>
+    <div class="field">
+      <label for="optResize">Resize</label>
+      <select id="optResize">
+        <option value="none">Keep size</option>
+        <option value="box">Fit within max width × height</option>
+        <option value="percent">Scale by percentage</option>
+      </select>
+      <div class="row" id="boxRow" style="margin-top:9px;display:none">
+        <input type="number" id="optMaxW" min="1" placeholder="1920" aria-label="max width">
+        <span class="fixed">×</span>
+        <input type="number" id="optMaxH" min="1" placeholder="1920" aria-label="max height">
+      </div>
+      <div class="row" id="pctRow" style="margin-top:9px;display:none">
+        <input type="number" id="optPct" min="1" max="400" value="50" aria-label="percent">
+        <span class="fixed">%</span>
+      </div>
+      <div class="hint">Downscale only: images smaller than the limit keep their size (except percentage mode).</div>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="btnPreview" type="button" disabled>Generate free preview</button>
+    <span id="status">Pick one image, then click “Generate free preview”.</span>
+  </div>
+</div>
+
+<div class="card" id="result">
+  <h2>Preview result (watermarked)</h2>
+  <div class="previewBox"><img id="previewImg" alt="preview"></div>
+  <div class="stats">
+    <div class="stat"><b id="statOrig">–</b><span id="statOrigSub">Original</span></div>
+    <div class="arrow">→</div>
+    <div class="stat"><b id="statNew">–</b><span id="statNewSub"></span></div>
+  </div>
+  <div class="paywall">
+    <b>Download the clean file with the full version</b>
+    <p>To be clear upfront: the free version gives you a watermarked preview and the achievable size/dimensions — it does not download a clean finished file. The full version is a single offline file (double-click, works without internet): download clean target-size files, batch-process a whole set, add watermarks, rename in bulk and export a ZIP. One-time purchase, no subscription.</p>
+    <div class="paylinks">
+      <a class="btn" href="https://hutulabs.gumroad.com/l/edwhwv">Full version on Gumroad — $5.99 →</a>
+      <a class="btn secondary" href="https://hutulabs.itch.io/image-batch-tool">Full version on itch.io (pay what you want from $0) →</a>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Full-version features (paid)</h2>
+  <div class="locked">
+      <button type="button" data-locked="Download clean files"><span class="locktag">🔒 FULL VERSION</span><b>Download clean files</b><span>After the preview confirms your target, download the clean finished file — offline, no uploads.</span></button>
+      <button type="button" data-locked="Batch processing"><span class="locktag">🔒 FULL VERSION</span><b>Batch processing</b><span>Drop in a whole set; every file is tuned to your target KB with a pass/fail verdict.</span></button>
+      <button type="button" data-locked="Text watermark"><span class="locktag">🔒 FULL VERSION</span><b>Text watermark</b><span>Position, opacity and size controls, applied to the whole batch.</span></button>
+      <button type="button" data-locked="Batch rename"><span class="locktag">🔒 FULL VERSION</span><b>Batch rename</b><span>Prefix plus numbered sequence with zero padding.</span></button>
+      <button type="button" data-locked="ZIP download"><span class="locktag">🔒 FULL VERSION</span><b>ZIP download</b><span>Export all results as one ZIP, filenames intact.</span></button>
+  </div>
+</div>
+
+<section class="faq">
+  <h2>FAQ</h2>
+    <h3>How do I compress an ID photo to under 100 KB?</h3>
+    <p>Drop the photo in, pick the 100 KB target and generate the free preview. The page computes locally what size and dimensions you can reach; the watermarked preview is only for checking the result. Once it fits, use the full version to download the clean file and upload it to the portal. The same flow works for 20/50/200/500 KB limits.</p>
+    <h3>Is my image uploaded to a server?</h3>
+    <p>No. There is no server-side processing: compression runs entirely in your browser, the page makes zero external requests, and your image never leaves your device. Re-encoding also strips EXIF data such as GPS location.</p>
+    <h3>What is free and what is paid?</h3>
+    <p>Free: single-image preview — target-KB compression, quality compression, resize and format conversion results with achievable size/dimensions, shown as a watermarked preview. No clean-file download. Paid (one-time): clean downloads, batch processing, watermarking, batch rename and ZIP export in a single offline file.</p>
+    <h3>Why can't it reach my target size?</h3>
+    <p>If the target is very small and the image is detailed, the minimum achievable size may stay above the target — the page reports that minimum honestly. Reducing dimensions (fit within max width × height) usually makes it fit.</p>
+    <h3>Does it support HEIC?</h3>
+    <p>No. Browsers cannot open HEIC, so the page reports it as unsupported; convert to JPG in your photo app first. Animated images are processed as their first frame.</p>
+</section>
+
+<section class="sponsor">
+  <div>
+    <b>Sponsor Hutu Labs</b>
+    <p>Free previews are kept going by sponsors and the full version. If this saved you time, a sponsorship of any amount helps.</p>
+  </div>
+  <a class="btn secondary" href="/support.html">Sponsor</a>
+</section>
+
+<footer>
+  <span>© 2026 Hutu Labs · Indie developer</span>
+  <span><a href="mailto:founder@hutulabs.top">founder@hutulabs.top</a> · <a href="https://github.com/a1137511050-a11y">GitHub</a> · <a href="/privacy.html">Privacy</a></span>
+</footer>
+</div>
+
+<dialog id="payDialog">
+  <h2>This is a full-version feature</h2>
+  <p><b id="payFeature"></b></p>
+  <p>The free version gives you a watermarked preview and the achievable size/dimensions. Clean downloads, batch processing, watermarking, batch rename and ZIP export are in the full version — a single offline file, one-time purchase, no subscription, and still no uploads.</p>
+  <div class="paylinks" style="margin-bottom:14px">
+    <a class="btn" href="https://hutulabs.gumroad.com/l/edwhwv">Full version on Gumroad — $5.99 →</a>
+    <a class="btn secondary" href="https://hutulabs.itch.io/image-batch-tool">Full version on itch.io (pay what you want from $0) →</a>
+  </div>
+  <button class="close" id="payClose" type="button">Keep previewing free</button>
+</dialog>
+
+<script>window.__LANG__={"wmText": "Hutu Labs Preview", "payDefault": "Download the clean file", "featBatch": "Batch processing (multiple images)", "tooLarge": "File exceeds the 50 MB limit — try a smaller image.", "tooManyPixels": "Image exceeds the 100-megapixel limit ({w}×{h}) — refused to avoid freezing.", "picked": "Selected: {name} · {w}×{h} · {s}. Click “Generate free preview” to see the result.", "animated": "Animated image: first frame only.", "unsupported": "Your browser cannot open this format (e.g. HEIC) — convert to JPG first.", "working": "Computing the preview locally… nothing is uploaded.", "done": "Preview ready: watermarked preview plus achievable size/dimensions below. Use the full version to download the clean file.", "failed": "Preview failed — try another image or a larger target size.", "origLabel": "Original", "targetMet": "Target ≤{kb} KB ✓ reachable", "targetMiss": "Target ≤{kb} KB ✗ unreachable, minimum {min} KB"};</script>
+<script>
+"use strict";
+const L = window.__LANG__;
+const $ = id=>document.getElementById(id);
+const MAX_FILE_BYTES=50*1024*1024, MAX_PIXELS=100*1000*1000;
+let current=null; // {file,name,size,w,h,animated}
+let busy=false;
+let targetKB=100;
+
+function sanitizeName(name){
+  let n=String(name).replace(/[\u0000-\u001f\u007f/\\<>:"|?*]/g,"_");
+  n=n.replace(/\.{2,}/g,"_").replace(/^\.+/,"").trim();
+  if(!n||n==="."||n==="..") n="image";
+  return n.slice(0,120);
+}
+function fmtSize(n){
+  if(n<1024) return n+" B";
+  if(n<1024*1024) return (n/1024).toFixed(1)+" KB";
+  return (n/1024/1024).toFixed(2)+" MB";
+}
+function setStatus(html){ const s=$("status"); s.textContent=""; if(html) s.appendChild(html); }
+function statusText(txt,err){
+  const sp=document.createElement("span"); if(err) sp.className="err"; sp.textContent=txt; setStatus(sp);
+}
+async function decode(file){
+  if(window.createImageBitmap){
+    try{ return await createImageBitmap(file); }catch(e){}
+  }
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  try{ await new Promise((res,rej)=>{ img.onload=res; img.onerror=rej; img.src=url; }); }
+  catch(e){ URL.revokeObjectURL(url); throw e; }
+  img._objectUrl=url; return img;
+}
+function dimsOf(src){ return {w:src.width||src.naturalWidth, h:src.height||src.naturalHeight}; }
+function releaseSrc(src){
+  if(!src) return;
+  if(src.close) src.close();
+  if(src._objectUrl) URL.revokeObjectURL(src._objectUrl);
+}
+/* Header dimension sniff: reject pixel-bombs before decoding. */
+async function sniffDims(file){
+  try{
+    const buf=new Uint8Array(await file.slice(0,1024*1024).arrayBuffer());
+    const u16le=o=>buf[o]|(buf[o+1]<<8), u32be=o=>((buf[o]<<24)|(buf[o+1]<<16)|(buf[o+2]<<8)|buf[o+3])>>>0;
+    const u32le=o=>(buf[o]|(buf[o+1]<<8)|(buf[o+2]<<16)|(buf[o+3]<<24))>>>0;
+    const tag=(o,n)=>String.fromCharCode(...buf.subarray(o,o+n));
+    if(buf.length>24&&buf[0]===0x89&&tag(1,3)==="PNG") return {w:u32be(16),h:u32be(20)};
+    if(buf.length>10&&tag(0,3)==="GIF") return {w:u16le(6),h:u16le(8)};
+    if(buf.length>26&&tag(0,2)==="BM") return {w:Math.abs(u32le(18)|0),h:Math.abs(u32le(22)|0)};
+    if(buf.length>30&&tag(0,4)==="RIFF"&&tag(8,4)==="WEBP"){
+      const kind=tag(12,4);
+      if(kind==="VP8X") return {w:1+(buf[24]|(buf[25]<<8)|(buf[26]<<16)),h:1+(buf[27]|(buf[28]<<8)|(buf[29]<<16))};
+      if(kind==="VP8L"&&buf[20]===0x2f){
+        const b1=buf[21],b2=buf[22],b3=buf[23],b4=buf[24];
+        return {w:1+(((b2&0x3f)<<8)|b1),h:1+(((b4&0x0f)<<10)|(b3<<2)|((b2&0xc0)>>6))};
+      }
+      if(kind==="VP8 "&&buf[23]===0x9d&&buf[24]===0x01&&buf[25]===0x2a)
+        return {w:u16le(26)&0x3fff,h:u16le(28)&0x3fff};
+      return null;
+    }
+    if(buf.length>4&&buf[0]===0xff&&buf[1]===0xd8){
+      let o=2;
+      while(o+9<buf.length){
+        if(buf[o]!==0xff){ o++; continue; }
+        const marker=buf[o+1];
+        if(marker>=0xc0&&marker<=0xcf&&marker!==0xc4&&marker!==0xc8&&marker!==0xcc)
+          return {w:(buf[o+7]<<8)|buf[o+8],h:(buf[o+5]<<8)|buf[o+6]};
+        if(marker===0xd9||marker===0xda) break;
+        const len=(buf[o+2]<<8)|buf[o+3];
+        if(len<2) break;
+        o+=2+len;
+      }
+      return null;
+    }
+  }catch(e){}
+  return null;
+}
+
+function openPaywall(feature){
+  $("payFeature").textContent=feature||L.payDefault;
+  const d=$("payDialog");
+  if(d.showModal) d.showModal(); else d.setAttribute("open","");
+}
+$("payClose").addEventListener("click",()=>$("payDialog").close());
+document.querySelectorAll("[data-locked]").forEach(b=>{
+  b.addEventListener("click",()=>openPaywall(b.getAttribute("data-locked")));
+});
+
+async function pickFiles(fileList){
+  const files=[...fileList];
+  if(!files.length) return;
+  if(files.length>1) openPaywall(L.featBatch);
+  const file=files[0];
+  $("result").style.display="none";
+  if(file.size>MAX_FILE_BYTES){ statusText(L.tooLarge,true); current=null; syncBtn(); return; }
+  try{
+    let w=0,h=0;
+    const sniffed=await sniffDims(file);
+    if(sniffed&&sniffed.w>0&&sniffed.h>0){ w=sniffed.w; h=sniffed.h; }
+    else{
+      const src=await decode(file); const d=dimsOf(src); w=d.w; h=d.h; releaseSrc(src);
+    }
+    if(!w||!h) throw new Error("no dims");
+    if(w*h>MAX_PIXELS){
+      statusText(L.tooManyPixels.replace("{w}",w).replace("{h}",h),true);
+      current=null; syncBtn(); return;
+    }
+    current={file,name:file.name,size:file.size,w,h,
+      animated:/gif$/i.test(file.type)||/\.gif$/i.test(file.name)};
+    let msg=L.picked.replace("{name}",sanitizeName(file.name))
+      .replace("{w}",w).replace("{h}",h).replace("{s}",fmtSize(file.size));
+    if(current.animated) msg+=" "+L.animated;
+    statusText(msg,false);
+  }catch(e){
+    current=null; statusText(L.unsupported,true);
+  }
+  syncBtn();
+}
+function syncBtn(){ $("btnPreview").disabled=!current||busy; }
+
+function outMime(){
+  const f=$("optFormat").value;
+  if(f!=="keep") return "image/"+f;
+  const ty=(current.file.type||"").toLowerCase();
+  if(ty==="image/jpeg"||ty==="image/png"||ty==="image/webp") return ty;
+  return "image/png";
+}
+function targetDims(w,h){
+  const mode=$("optResize").value;
+  if(mode==="box"){
+    const mw=parseInt($("optMaxW").value,10), mh=parseInt($("optMaxH").value,10);
+    let scale=1;
+    if(mw>0) scale=Math.min(scale,mw/w);
+    if(mh>0) scale=Math.min(scale,mh/h);
+    if(scale>=1) return {w,h};
+    return {w:Math.max(1,Math.round(w*scale)),h:Math.max(1,Math.round(h*scale))};
+  }
+  if(mode==="percent"){
+    const p=(parseFloat($("optPct").value)||100)/100;
+    return {w:Math.max(1,Math.round(w*p)),h:Math.max(1,Math.round(h*p))};
+  }
+  return {w,h};
+}
+/* Repeated diagonal preview watermark: the free result is a preview only,
+   the clean file is part of the paid full version. */
+function drawPreviewWatermark(ctx,w,h){
+  const text=L.wmText;
+  const size=Math.max(18,Math.round(Math.min(w,h)/9));
+  ctx.save();
+  ctx.font="800 "+size+"px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  const tw=ctx.measureText(text).width;
+  const stepX=tw+size*2.2, stepY=size*3.4;
+  ctx.translate(w/2,h/2); ctx.rotate(-Math.PI/7);
+  const diag=Math.sqrt(w*w+h*h);
+  for(let y=-diag/2;y<=diag/2;y+=stepY){
+    for(let x=-diag/2;x<=diag/2;x+=stepX){
+      ctx.fillStyle="rgba(15,118,110,0.34)";
+      ctx.fillText(text,x,y);
+      ctx.strokeStyle="rgba(255,255,255,0.35)";
+      ctx.lineWidth=Math.max(1,size/28);
+      ctx.strokeText(text,x,y);
+    }
+  }
+  ctx.restore();
+}
+
+async function makePreview(){
+  if(!current||busy) return;
+  busy=true; syncBtn(); statusText(L.working,false);
+  const src=await decode(current.file).catch(()=>null);
+  if(!src){ busy=false; syncBtn(); statusText(L.unsupported,true); return; }
+  try{
+    const d=dimsOf(src);
+    const base=targetDims(d.w,d.h);
+    let mime=outMime();
+    const useTarget=$("optTargetOn").checked;
+    const tkb=useTarget?targetKB:0;
+    const makeCanvas=(w,h,watermark)=>{
+      const canvas=document.createElement("canvas");
+      canvas.width=w; canvas.height=h;
+      const ctx=canvas.getContext("2d");
+      if(mime==="image/jpeg"){ ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,w,h); }
+      ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
+      ctx.drawImage(src,0,0,w,h);
+      if(watermark) drawPreviewWatermark(ctx,w,h);
+      return canvas;
+    };
+    const encode=(canvas,q)=>new Promise((res,rej)=>{
+      canvas.toBlob(b=>b?res(b):rej(new Error("encode failed")),mime,mime==="image/png"?undefined:q);
+    });
+    /* Compute the clean result's achievable size/dims locally.
+       Only the watermarked preview is shown; no clean file is offered. */
+    let clean=null, outW=base.w, outH=base.h, targetMet=null;
+    if(!tkb){
+      clean=await encode(makeCanvas(base.w,base.h,false),(parseInt($("optQuality").value,10)||80)/100);
+    }else{
+      const targetBytes=Math.floor(tkb*1000*0.98);
+      if(mime==="image/png"){
+        const pngBlob=await encode(makeCanvas(base.w,base.h,false),undefined);
+        if(pngBlob.size<=targetBytes){ clean=pngBlob; targetMet=true; }
+        else mime="image/jpeg";
+      }
+      if(!clean){
+        let scale=1, best=null, smallest=null;
+        for(let round=0;round<8&&!best;round++){
+          const w=Math.max(16,Math.round(base.w*scale)), h=Math.max(16,Math.round(base.h*scale));
+          const canvas=makeCanvas(w,h,false);
+          let lo=5, hi=95, fit=null;
+          const first=await encode(canvas,hi/100);
+          if(!smallest||first.size<smallest.blob.size) smallest={blob:first,w,h};
+          if(first.size<=targetBytes) fit=first;
+          else{
+            for(let step=0;step<7;step++){
+              const mid=Math.round((lo+hi)/2);
+              const b=await encode(canvas,mid/100);
+              if(b.size<smallest.blob.size) smallest={blob:b,w,h};
+              if(b.size<=targetBytes){ fit=b; lo=mid+1; }else hi=mid-1;
+              if(lo>hi) break;
+            }
+          }
+          if(fit){ best={blob:fit,w,h}; break; }
+          if(w<=16||h<=16) break;
+          scale*=Math.min(0.9,Math.sqrt(targetBytes/Math.max(1,smallest.blob.size))*0.95);
+        }
+        const chosen=best||smallest;
+        clean=chosen.blob; outW=chosen.w; outH=chosen.h;
+        targetMet=clean.size<=tkb*1000;
+      }
+    }
+    /* Watermarked preview at the same output dimensions. */
+    const previewCanvas=makeCanvas(outW,outH,true);
+    const previewBlob=await new Promise((res,rej)=>{
+      previewCanvas.toBlob(b=>b?res(b):rej(new Error("preview failed")),"image/jpeg",0.85);
+    });
+    const img=$("previewImg");
+    if(img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+    const url=URL.createObjectURL(previewBlob);
+    img.src=url; img.dataset.url=url;
+    $("statOrig").textContent=fmtSize(current.size);
+    $("statOrigSub").textContent=current.w+"×"+current.h+" · "+L.origLabel;
+    $("statNew").textContent=fmtSize(clean.size);
+    let sub=outW+"×"+outH+" · "+(mime==="image/jpeg"?"JPG":mime==="image/webp"?"WebP":"PNG");
+    if(tkb){
+      sub+=" · "+(targetMet
+        ? L.targetMet.replace("{kb}",tkb)
+        : L.targetMiss.replace("{kb}",tkb).replace("{min}",(clean.size/1000).toFixed(1)));
+    }
+    $("statNewSub").textContent=sub;
+    $("statNewSub").className=tkb?(targetMet?"met":"miss"):"";
+    $("result").style.display="block";
+    statusText(L.done,false);
+    $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }catch(e){
+    statusText(L.failed,true);
+  }finally{
+    releaseSrc(src); busy=false; syncBtn();
+  }
+}
+
+/* settings wiring */
+document.querySelectorAll(".chip[data-kb]").forEach(chip=>{
+  chip.addEventListener("click",()=>{
+    document.querySelectorAll(".chip[data-kb]").forEach(c=>c.classList.remove("on"));
+    chip.classList.add("on");
+    const v=chip.getAttribute("data-kb");
+    $("customRow").style.display=v==="custom"?"flex":"none";
+    targetKB=v==="custom"?(parseFloat($("optTargetCustom").value)||100):parseFloat(v);
+    $("optTargetOn").checked=true; syncSettings();
+  });
+});
+$("optTargetCustom").addEventListener("input",()=>{
+  targetKB=parseFloat($("optTargetCustom").value)||0;
+});
+function syncSettings(){
+  $("qualityVal").textContent=$("optQuality").value;
+  $("targetBox").style.display=$("optTargetOn").checked?"block":"none";
+  $("boxRow").style.display=$("optResize").value==="box"?"flex":"none";
+  $("pctRow").style.display=$("optResize").value==="percent"?"flex":"none";
+}
+["optQuality","optResize","optTargetOn"].forEach(id=>$(id).addEventListener("input",syncSettings));
+const drop=$("drop"), fileInput=$("fileInput");
+drop.addEventListener("click",()=>fileInput.click());
+drop.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fileInput.click(); } });
+fileInput.addEventListener("change",()=>{ pickFiles(fileInput.files); fileInput.value=""; });
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{ e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{ e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop",e=>{ if(e.dataTransfer) pickFiles(e.dataTransfer.files); });
+document.addEventListener("dragover",e=>e.preventDefault());
+document.addEventListener("drop",e=>e.preventDefault());
+$("btnPreview").addEventListener("click",makePreview);
+syncSettings(); syncBtn();
+window.ImageToolFree={pickFiles,makePreview,getCurrent:()=>current};
+</script>
+</body>
+</html>

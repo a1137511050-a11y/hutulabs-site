@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hutu Labs — Free local tools, your files never leave your device</title>
+<meta name="description" content="Free local tools from Hutu Labs: PDF Studio to edit PDFs online, Image Batch Tool to compress images to an exact KB size, plus CSV merge &amp; cleanup, word counter and JSON formatter. Everything runs on your device — files are never uploaded.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hutulabs.top/en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://hutulabs.top/">
+<link rel="alternate" hreflang="en" href="https://hutulabs.top/en.html">
+<link rel="alternate" hreflang="x-default" href="https://hutulabs.top/">
+<meta property="og:type" content="website"><meta property="og:title" content="Hutu Labs — Free local tools, no uploads"><meta property="og:description" content="Edit PDFs, batch-compress images to an exact KB size, clean CSV — all locally in your browser. Files are never uploaded."><meta property="og:url" content="https://hutulabs.top/en.html"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Hutu Labs">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Hutu Labs — Free local tools, no uploads"><meta name="twitter:description" content="Edit PDFs, batch-compress images to an exact KB size, clean CSV — all locally in your browser. Files are never uploaded.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hutu Labs","url":"https://hutulabs.top/en.html","inLanguage":"en","description":"Free local tools that run on your device. Your files are never uploaded.","publisher":{"@type":"Organization","name":"Hutu Labs","url":"https://hutulabs.top/","email":"founder@hutulabs.top"}}</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17202a;--muted:#5b6672;--line:#e5e9e7;--accent:#0f766e;--accent-soft:#eef7f5;--bg:#fff}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.logo{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center;font-size:15px;color:var(--muted)}
+nav a{text-decoration:none;padding:8px 2px}
+nav a:hover{color:var(--accent)}
+.lang{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink);min-height:36px}
+.lang:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:72px 0 56px;text-align:center}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(36px,6.5vw,58px);line-height:1.12;letter-spacing:-.02em;margin:18px auto 16px;max-width:720px}
+.hero p{font-size:18px;line-height:1.7;color:var(--muted);margin:0 auto;max-width:600px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;font-size:16px}
+.btn.secondary{background:#fff;color:var(--ink);border:1px solid #d9dee3}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:not(.secondary):hover{background:var(--accent);color:#fff}
+section{padding:8px 0 40px}
+h2.sec{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:24px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;background:#fff}
+.card:hover{border-color:#b9d8d3}
+.tag{align-self:flex-start;font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px}
+.card h3{font-size:24px;margin:14px 0 8px;letter-spacing:-.01em}
+.card p{color:var(--muted);line-height:1.7;margin:0;font-size:16px}
+.card .links{margin-top:auto;padding-top:22px;display:flex;gap:18px;flex-wrap:wrap}
+.card .links a{font-weight:700;color:var(--accent);text-decoration:none;padding:6px 0}
+.card .links a:hover{text-decoration:underline;text-underline-offset:3px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini a{border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;background:#fff}
+.mini a:hover{border-color:#b9d8d3}
+.mini b{display:block;font-size:16px;margin-bottom:5px}
+.mini span{color:var(--muted);font-size:14px;line-height:1.55}
+.mini b span,.mini .go span{color:inherit;font-size:inherit}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px 0 8px}
+.why div{padding:4px 2px}
+.why b{display:block;font-size:17px;margin-bottom:6px}
+.why p{color:var(--muted);line-height:1.65;margin:0;font-size:15px}
+.sponsor{border-top:1px solid var(--line);margin-top:24px;padding:32px 0 8px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.sponsor p{color:var(--muted);line-height:1.65;margin:6px 0 0;max-width:560px}
+.sponsor b{font-size:19px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:24px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7a8591;font-size:14px}
+footer a{color:var(--muted)}
+@media(max-width:720px){
+ .wrap{padding:0 18px}
+ nav{gap:12px;font-size:14px}
+ nav .hide-m{display:none}
+ .hero{padding:44px 0 40px;text-align:left}
+ .hero p{margin:0}
+ .actions{justify-content:flex-start}
+ .grid,.mini,.why{grid-template-columns:1fr}
+ .card{padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/en.html">Hutu <span>Labs</span></a>
+  <nav>
+    <a href="/tools-en.html">Tools</a>
+    <a class="hide-m" href="/support.html">Sponsor</a>
+    <a class="hide-m" href="mailto:founder@hutulabs.top">Contact</a>
+    <a class="lang" href="/" hreflang="zh-CN" lang="zh-CN">中文</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Local · No uploads · No account</div>
+  <h1>Free local tools.<br>Your files never leave your device.</h1>
+  <p>Edit PDFs, compress images and clean spreadsheets — all inside your own browser. Close the page and nothing remains. Works offline.</p>
+  <div class="actions">
+    <a class="btn" href="/pdf-en.html">Open PDF Studio free</a>
+    <a class="btn secondary" href="/tools-en.html">Browse all tools</a>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">Featured</h2>
+  <div class="grid">
+    <article class="card">
+      <span class="tag">Free online</span>
+      <h3>PDF Studio</h3>
+      <p>Edit text, remove images, erase watermarks, merge and delete pages. Redaction removes the text layer itself — not just a cover-up. Sensitive files never touch a stranger's server.</p>
+      <div class="links">
+        <a href="/pdf-en.html">Open English version →</a>
+        <a href="/pdf.html">Chinese version →</a>
+        <a href="https://hutulabs.itch.io/pdf-studio">Offline on itch</a>
+        <a href="https://hutulabs.gumroad.com/l/xyqpxl">Offline on Gumroad</a>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag">New</span>
+      <h3>Image Batch Tool</h3>
+      <p>Batch-compress images to an exact KB size (20/50/100/200/500) for application, visa and ID-photo uploads. Resize, convert, watermark, rename and download as ZIP. EXIF location data is stripped automatically.</p>
+      <div class="links">
+        <a href="/image-tool-en.html">Free online preview →</a>
+        <a href="https://hutulabs.itch.io/image-batch-tool">itch $0+ →</a>
+        <a href="https://hutulabs.gumroad.com/l/edwhwv">Gumroad $5.99 →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">Free mini tools</h2>
+  <div class="mini">
+    <a href="/csv-cleaner-en.html"><b>CSV Merge &amp; Cleanup</b><span>Merge CSVs by header, dedupe and clean. Free up to 500 rows, no uploads.</span></a>
+    <a href="/text-counter.html"><b>Word Counter</b><span>Count characters and lines, remove duplicates.</span></a>
+    <a href="/json-formatter.html"><b>JSON Formatter</b><span>Format, validate and minify JSON locally.</span></a>
+    <a href="/password-generator.html"><b>Password Generator</b><span>Cryptographic randomness, never stored.</span></a>
+    <a href="/timestamp-converter.html"><b>Timestamp Converter</b><span>Unix seconds and milliseconds, local and UTC.</span></a>
+    <a href="/tools-en.html"><b>All tools →</b><span>The full list, one click to use.</span></a>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">Why local</h2>
+  <div class="why">
+    <div><b>No uploads</b><p>Everything runs on your device. No server ever sees your files.</p></div>
+    <div><b>Works offline</b><p>Keep working after the page loads, even offline. Offline editions are single files.</p></div>
+    <div><b>No account</b><p>No sign-up, no installation, no subscription. Open, use, done.</p></div>
+  </div>
+</section>
+
+<section class="sponsor">
+  <div>
+    <b>Sponsor Hutu Labs</b>
+    <p>The tools are free, kept going by sponsors and offline editions. If one saved you time, you can sponsor future updates.</p>
+  </div>
+  <a class="btn secondary" href="/support.html">Sponsor</a>
+</section>
+
+<footer>
+  <span>© 2026 Hutu Labs · Independent, bootstrapped</span>
+  <span><a href="mailto:founder@hutulabs.top">founder@hutulabs.top</a> · <a href="https://github.com/a1137511050-a11y">GitHub</a> · <a href="/privacy.html">Privacy</a></span>
+</footer>
+</div>
+</body>
+</html>

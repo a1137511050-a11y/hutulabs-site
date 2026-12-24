@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Merge CSV Online Free — Dedupe & Clean, No Upload | Hutu Labs</title>
+<meta name="description" content="Merge multiple CSV files online free by header name, remove duplicate rows, trim spaces and blank rows. 100% local in your browser — files are never uploaded. Free Lite up to 500 rows; full version unlimited with key-column dedupe.">
+<meta name="robots" content="index,follow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://hutulabs.top/csv-cleaner-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://hutulabs.top/csv-cleaner.html">
+<link rel="alternate" hreflang="en" href="https://hutulabs.top/csv-cleaner-en.html">
+<link rel="alternate" hreflang="x-default" href="https://hutulabs.top/csv-cleaner.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Merge CSV Online Free — Dedupe & Clean, No Upload | Hutu Labs"><meta property="og:description" content="Merge multiple CSV files online free by header name, remove duplicate rows, trim spaces and blank rows. 100% local in your browser — files are never uploaded. Free Lite up to 500 rows; full version unlimited with key-column dedupe."><meta property="og:url" content="https://hutulabs.top/csv-cleaner-en.html"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Hutu Labs">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Merge CSV Online Free — Dedupe & Clean, No Upload | Hutu Labs"><meta name="twitter:description" content="Merge multiple CSV files online free by header name, remove duplicate rows, trim spaces and blank rows. 100% local in your browser — files are never uploaded. Free Lite up to 500 rows; full version unlimited with key-column dedupe.">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1c2733;--muted:#64748b;--line:#dde4ea;--accent:#0f766e;--accent2:#0b5e57;--warn:#b45309;--err:#b91c1c;--ok:#15803d;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:8px 0 16px}
+h1{font-size:24px;margin:0}
+.sub{color:var(--muted);font-size:14px;margin-top:4px}
+.badge{display:inline-block;background:#e6f4f1;color:var(--accent2);border:1px solid #bfe3dc;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.langbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+#drop{border:2px dashed #b6c4d0;border-radius:var(--radius);padding:34px 16px;text-align:center;cursor:pointer;transition:.15s;background:#fbfcfd}
+#drop.over{border-color:var(--accent);background:#eef7f5}
+#drop .big{font-size:17px;font-weight:600}
+#drop .small{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.6}
+h2{font-size:16px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 22px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+select,input[type=text]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#fff;color:var(--ink)}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:9px}
+.check input{width:17px;height:17px;accent-color:var(--accent);flex:0 0 auto;margin-top:1px}
+.check .hint{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.5}
+.radio{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:9px}
+.radio input{width:17px;height:17px;accent-color:var(--accent);flex:0 0 auto;margin-top:1px}
+.radio .hint{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button.primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer}
+button.primary:hover{background:var(--accent2)}
+button.primary:disabled,button.ghost:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 18px;font-size:14px;cursor:pointer}
+button.mini{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px;font-size:12px;cursor:pointer}
+button.mini:hover{border-color:var(--accent);color:var(--accent2)}
+.tblwrap{overflow:auto;max-height:380px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:13px;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+th{background:#f8fafc;position:sticky;top:0;font-weight:700}
+tr.sel td{background:#eef7f5}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.stats b{color:var(--accent2);font-variant-numeric:tabular-nums}
+.msg{font-size:13px;line-height:1.6;margin-top:10px}
+.msg.err{color:var(--err)}
+.msg.warn{color:var(--warn)}
+.msg.ok{color:var(--ok)}
+.colrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#fbfcfd}
+.colrow .orig{font-size:13px;color:var(--muted);min-width:90px;word-break:break-all}
+.colrow input[type=text]{flex:1;min-width:120px;width:auto}
+.colrow label{font-size:13px;display:flex;gap:5px;align-items:center;cursor:pointer}
+.colrow input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+footer{color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:8px}
+.hidden{display:none}
+@media(max-width:560px){h1{font-size:20px}.card{padding:14px}th,td{padding:6px 8px}}
+
+.sitenav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.sitenav .logo{font-weight:800;font-size:18px;text-decoration:none;color:var(--ink)}
+.sitenav .logo span{color:var(--accent)}
+.navlinks{display:flex;gap:18px;align-items:center;font-size:15px}
+.navlinks a{text-decoration:none;color:var(--muted);padding:6px 2px}
+.navlinks a:hover{color:var(--accent)}
+.upsell{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:#eef7f5;border:1px solid #bfe3dc;border-radius:var(--radius);padding:16px 18px;margin-bottom:16px;font-size:14.5px;line-height:1.65}
+.upsell span{color:var(--muted)}
+.upbtns{display:flex;flex-wrap:wrap;gap:10px}
+.upbtns a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--accent);color:var(--accent2);font-weight:700;text-decoration:none;background:#fff}
+.upbtns a.primary{background:var(--accent);color:#fff}
+.upbtns a:hover{filter:brightness(.96)}
+@media(max-width:560px){.navlinks{gap:12px;font-size:14px}.upsell{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sitenav"><a class="logo" href="/en.html">Hutu <span>Labs</span></a><div class="navlinks"><a href="/en.html">Home</a><a href="/tools-en.html">All tools</a><a href="/support.html">Sponsor</a><a href="/csv-cleaner.html" hreflang="zh-CN" lang="zh-CN">中文</a></div></nav>
+<header>
+  <div>
+    <h1 id="tTitle"></h1>
+    <div class="sub" id="tSub"></div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <span class="badge" id="tBadge"></span>
+  </div>
+</header>
+
+<div class="upsell"><div><b>Free Lite: first 500 rows, no key-column dedupe.</b><span> The full version is unlimited and dedupes by key columns (phone, order ID…), as a single offline file you buy once — no subscription, still no uploads.</span></div><div class="upbtns"><a class="primary" href="https://hutulabs.gumroad.com/l/rxsrkk" rel="noopener">Full version on Gumroad $12.99</a><a href="https://hutulabs.itch.io/csv-merge-cleanup-tool" rel="noopener">itch $0+ (suggested $9)</a></div></div>
+
+<div class="card">
+  <div id="drop" role="button" tabindex="0">
+    <div class="big" id="tDropBig"></div>
+    <div class="small" id="tDropSmall"></div>
+  </div>
+  <input type="file" id="fileInput" accept=".csv,.tsv,.txt" multiple class="hidden">
+  <div class="msg" id="importMsg"></div>
+  <div id="fileArea" class="hidden" style="margin-top:14px">
+    <div class="tblwrap"><table id="fileTable"></table></div>
+    <div class="actions" style="margin-top:10px">
+      <button class="ghost" id="btnClear" type="button"></button>
+    </div>
+    <h2 id="tPreviewTitle" style="margin-top:16px"></h2>
+    <div class="tblwrap"><table id="previewTable"></table></div>
+  </div>
+</div>
+
+<div class="card" id="optCard">
+  <h2 id="tOptTitle"></h2>
+  <div class="grid">
+    <div class="field">
+      <label id="tMergeLabel"></label>
+      <label class="radio"><input type="radio" name="mergeMode" value="align" checked><span><span id="tAlign"></span><span class="hint" id="tAlignHint"></span></span></label>
+      <label class="radio"><input type="radio" name="mergeMode" value="stack"><span><span id="tStack"></span><span class="hint" id="tStackHint"></span></span></label>
+      <label class="check"><input type="checkbox" id="optHeader" checked><span><span id="tHeader"></span><span class="hint" id="tHeaderHint"></span></span></label>
+      <label class="check"><input type="checkbox" id="optSource"><span><span id="tSource"></span><span class="hint" id="tSourceHint"></span></span></label>
+    </div>
+    <div class="field">
+      <label id="tDedupeLabel"></label>
+      <label class="radio"><input type="radio" name="dedupeMode" value="none"><span id="tDedupeNone"></span></label>
+      <label class="radio"><input type="radio" name="dedupeMode" value="row" checked><span id="tDedupeRow"></span></label>
+      <label class="radio" id="dedupeColWrap"><input type="radio" name="dedupeMode" value="cols" id="dedupeColsRadio"><span><span id="tDedupeCols"></span><span class="hint" id="tDedupeColsHint"></span></span></label>
+    </div>
+    <div class="field">
+      <label id="tCleanLabel"></label>
+      <label class="check"><input type="checkbox" id="optTrim" checked><span id="tTrim"></span></label>
+      <label class="check"><input type="checkbox" id="optEmptyRows" checked><span id="tEmptyRows"></span></label>
+      <label class="check"><input type="checkbox" id="optEmptyCols" checked><span id="tEmptyCols"></span></label>
+      <label class="check"><input type="checkbox" id="optDate"><span><span id="tDate"></span><span class="hint" id="tDateHint"></span></span></label>
+      <label class="check"><input type="checkbox" id="optNumber"><span><span id="tNumber"></span><span class="hint" id="tNumberHint"></span></span></label>
+    </div>
+  </div>
+</div>
+
+<div class="card hidden" id="colCard">
+  <h2 id="tColTitle"></h2>
+  <div id="colList"></div>
+</div>
+
+<div class="card hidden" id="resultCard">
+  <h2 id="tResultTitle"></h2>
+  <div class="stats" id="stats"></div>
+  <div class="msg warn" id="resultMsg"></div>
+  <h2 id="tFinalPreview" style="margin-top:16px"></h2>
+  <div class="tblwrap"><table id="finalTable"></table></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="field">
+      <label id="tFileNameLabel"></label>
+      <input type="text" id="outName" value="merged-cleaned">
+    </div>
+    <div class="field">
+      <label id="tFormatLabel"></label>
+      <select id="outFormat">
+        <option value="csv">CSV (UTF-8 BOM)</option>
+        <option value="tsv">TSV</option>
+      </select>
+      <div class="hint" id="tFormatHint"></div>
+    </div>
+    <div class="field">
+      <label>&nbsp;</label>
+      <label class="check"><input type="checkbox" id="optFormula" checked><span><span id="tFormula"></span><span class="hint" id="tFormulaHint"></span></span></label>
+    </div>
+  </div>
+  <div class="actions" style="margin-top:14px">
+    <button class="primary" id="btnExport" type="button"></button>
+  </div>
+</div>
+
+<footer id="tFooter"></footer>
+</div>
+
+<script>
+"use strict";
+var LITE = true; /*LITE_FLAG*/
+var LITE_ROW_LIMIT = 500;
+var MAX_FILE_BYTES = 50 * 1024 * 1024;
+var MAX_ROWS_PER_FILE = 1000000;
+var MAX_FILES = 100;
+
+var I18N = {
+  zh: {
+    title: "CSV 合并去重清洗包" + (LITE ? "（Lite 免费版）" : ""),
+    sub: "多表按表头名对齐合并、去重、清洗，一次导出干净的表",
+    badge: "本地处理 · 文件不上传 · 断网可用",
+    dropBig: "把 CSV / TSV 文件拖到这里，或点击选择（可多选）",
+    dropSmall: "自动识别分隔符（逗号/分号/制表符）和编码（UTF-8 / GBK 中文不乱码）。工资表、客户名单这类敏感表不用传到在线网站。单文件上限 50MB / 100 万行。" + (LITE ? " Lite 版限处理前 500 行、无按列去重，完整版不限量。" : ""),
+    clear: "清空全部文件",
+    previewTitle: "文件预览（前 20 行，点上方文件名切换）",
+    optTitle: "合并与清洗选项",
+    mergeLabel: "合并方式",
+    align: "按表头名对齐合并（推荐）",
+    alignHint: "列顺序不一致自动对齐，某个文件缺的列补空，不会串列",
+    stack: "简单上下拼接",
+    stackHint: "按列位置直接拼，适合结构完全相同的表；后续文件表头行自动跳过",
+    header: "第一行是表头",
+    headerHint: "取消勾选则所有行都是数据，列名自动生成",
+    source: "加一列「来源文件」",
+    sourceHint: "每行标明来自哪个文件，方便追溯",
+    dedupeLabel: "去重",
+    dedupeNone: "不去重",
+    dedupeRow: "整行去重（完全相同的行只留一条）",
+    dedupeCols: "按指定列去重（保留第一条）",
+    dedupeColsHint: LITE ? "Lite 版不含此功能，完整版可用" : "在下方列清单里勾选作为判重依据的列，如手机号、订单号",
+    cleanLabel: "清洗",
+    trim: "去掉每个单元格的首尾空格",
+    emptyRows: "删除空行",
+    emptyCols: "删除全空的列",
+    date: "统一日期格式为 YYYY-MM-DD",
+    dateHint: "识别 2026/1/5、2026.1.5、2026年1月5日 等写法；认不准的不动",
+    number: "数字去掉千分位逗号和货币符号",
+    numberHint: "如 ¥1,234.50 → 1234.50。默认关，怕误伤文本里的数字请保持关闭",
+    colTitle: "列清单（勾选保留、可改名、上下调序）",
+    keep: "保留",
+    key: "去重键",
+    up: "上移", down: "下移", remove: "移除",
+    resultTitle: "处理结果",
+    finalPreview: "导出预览（前 20 行）",
+    fileName: "导出文件名（不含扩展名）",
+    format: "导出格式",
+    formatHint: "CSV 带 UTF-8 BOM，Excel 直接打开中文不乱码",
+    formula: "防公式注入",
+    formulaHint: "以 = + - @ 开头的单元格导出时加前导单引号，防止在 Excel 里被当公式执行",
+    exportBtn: "下载导出文件",
+    footer: "诚实限制：本工具处理 CSV/TSV 文本表；.xlsx 请先在 Excel/WPS 里「另存为 CSV」再导入（导出文件 Excel 可直接打开）。单文件上限 50MB / 100 万行，一次最多 100 个文件。所有处理都在你的浏览器本地完成，零网络请求，关掉页面数据即消失；原文件不会被修改。导出前请抽查预览，重要数据请保留原件备份。",
+    thFile: "文件", thRows: "数据行", thCols: "列数", thDelim: "分隔符", thEnc: "编码", thAct: "操作",
+    delimComma: "逗号", delimSemi: "分号", delimTab: "制表符",
+    statIn: "导入数据行", statMerged: "合并后", statDup: "去重去掉", statEmpty: "删空行", statFinal: "最终导出", statRowsUnit: "行", statColsUnit: "列",
+    errTooBig: "超过 50MB 上限，已跳过：",
+    errTooManyRows: "超过 100 万行上限，已跳过：",
+    errTooManyFiles: "一次最多 100 个文件，多余的已忽略",
+    errParse: "读不出来，已跳过：",
+    errEmpty: "是空文件，已跳过：",
+    warnLite: "Lite 版只处理前 500 行，超出部分未导出。完整版不限量。",
+    warnNoKey: "已选「按指定列去重」但还没勾去重键列，暂时按不去重处理。",
+    okImported: "已导入 {n} 个文件。",
+    sourceCol: "来源文件"
+  },
+  en: {
+    title: "CSV Merge & Cleanup Tool" + (LITE ? " (Lite)" : ""),
+    sub: "Merge many CSVs by header name, dedupe and clean — export one tidy table",
+    badge: "100% local · No uploads · Works offline",
+    dropBig: "Drop CSV / TSV files here, or click to choose (multiple allowed)",
+    dropSmall: "Delimiter (comma / semicolon / tab) and encoding (UTF-8 / GBK) are detected automatically. Payroll sheets and customer lists never leave your device. Limit: 50 MB / 1,000,000 rows per file." + (LITE ? " Lite processes the first 500 rows and has no key-column dedupe; the full version is unlimited." : ""),
+    clear: "Clear all files",
+    previewTitle: "File preview (first 20 rows — click a file name above to switch)",
+    optTitle: "Merge & cleanup options",
+    mergeLabel: "Merge mode",
+    align: "Align by header name (recommended)",
+    alignHint: "Columns line up by name even if order differs; missing columns become blank",
+    stack: "Simple stack (append rows)",
+    stackHint: "Append by column position for identical layouts; later header rows are skipped",
+    header: "First row is the header",
+    headerHint: "Uncheck if every row is data; column names are generated",
+    source: "Add a “Source file” column",
+    sourceHint: "Tag each row with the file it came from",
+    dedupeLabel: "Dedupe",
+    dedupeNone: "Keep duplicates",
+    dedupeRow: "Whole-row dedupe (exact copies keep one)",
+    dedupeCols: "Dedupe by key columns (keep first)",
+    dedupeColsHint: LITE ? "Not included in Lite; available in the full version" : "Tick the key columns in the column list below, e.g. phone or order ID",
+    cleanLabel: "Cleanup",
+    trim: "Trim spaces around every cell",
+    emptyRows: "Remove empty rows",
+    emptyCols: "Remove fully-empty columns",
+    date: "Normalize dates to YYYY-MM-DD",
+    dateHint: "Recognizes 2026/1/5, 2026.1.5 and similar; anything ambiguous is left untouched",
+    number: "Strip thousand separators & currency symbols",
+    numberHint: "e.g. $1,234.50 → 1234.50. Off by default to avoid touching text numbers",
+    colTitle: "Columns (keep / rename / reorder)",
+    keep: "Keep",
+    key: "Key",
+    up: "Up", down: "Down", remove: "Remove",
+    resultTitle: "Result",
+    finalPreview: "Export preview (first 20 rows)",
+    fileName: "Export file name (no extension)",
+    format: "Export format",
+    formatHint: "CSV includes a UTF-8 BOM so Excel opens it without mojibake",
+    formula: "Formula-injection guard",
+    formulaHint: "Cells starting with = + - @ get a leading apostrophe so Excel won't run them as formulas",
+    exportBtn: "Download export",
+    footer: "Honest limits: this tool handles CSV/TSV text tables. For .xlsx, use “Save As CSV” in Excel first (the export opens directly in Excel). Limits: 50 MB / 1,000,000 rows per file, up to 100 files. Everything runs locally in your browser with zero network requests; closing the page clears the data and your originals are never modified. Spot-check the preview before exporting and keep a backup of important data.",
+    thFile: "File", thRows: "Data rows", thCols: "Columns", thDelim: "Delimiter", thEnc: "Encoding", thAct: "Action",
+    delimComma: "comma", delimSemi: "semicolon", delimTab: "tab",
+    statIn: "Imported rows", statMerged: "After merge", statDup: "Duplicates removed", statEmpty: "Empty rows removed", statFinal: "Final export", statRowsUnit: "rows", statColsUnit: "cols",
+    errTooBig: "over the 50 MB limit, skipped: ",
+    errTooManyRows: "over the 1,000,000-row limit, skipped: ",
+    errTooManyFiles: "Up to 100 files at a time; extras were ignored.",
+    errParse: "could not be read, skipped: ",
+    errEmpty: "is empty, skipped: ",
+    warnLite: "Lite processes only the first 500 rows; the rest is not exported. The full version is unlimited.",
+    warnNoKey: "“Dedupe by key columns” is selected but no key column is ticked yet, so duplicates are kept for now.",
+    okImported: "Imported {n} file(s).",
+    sourceCol: "Source file"
+  }
+};
+
+var lang = "en";
+function t(k) { return I18N[lang][k] || k; }
+function el(id) { return document.getElementById(id); }
+function mk(tag, text, cls) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
+
+/* ---------- parsing ---------- */
+function decodeBytes(buf) {
+  var b = new Uint8Array(buf);
+  if (b.length >= 3 && b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF)
+    return { text: new TextDecoder("utf-8").decode(buf), enc: "UTF-8 BOM" };
+  if (b.length >= 2 && b[0] === 0xFF && b[1] === 0xFE)
+    return { text: new TextDecoder("utf-16le").decode(buf), enc: "UTF-16LE" };
+  if (b.length >= 2 && b[0] === 0xFE && b[1] === 0xFF)
+    return { text: new TextDecoder("utf-16be").decode(buf), enc: "UTF-16BE" };
+  try {
+    return { text: new TextDecoder("utf-8", { fatal: true }).decode(buf), enc: "UTF-8" };
+  } catch (e) {
+    return { text: new TextDecoder("gbk").decode(buf), enc: "GBK" };
+  }
+}
+function detectDelimiter(text) {
+  var lines = text.split(/\r\n|\r|\n/).slice(0, 20).filter(function (l) { return l.length; });
+  var cands = [",", ";", "\t"], best = ",", bestScore = -1;
+  cands.forEach(function (d) {
+    var counts = lines.map(function (l) {
+      var c = 0, inQ = false;
+      for (var i = 0; i < l.length; i++) {
+        var ch = l[i];
+        if (ch === '"') inQ = !inQ;
+        else if (ch === d && !inQ) c++;
+      }
+      return c;
+    });
+    var nz = counts.filter(function (c) { return c > 0; });
+    if (!nz.length) return;
+    var min = Math.min.apply(null, nz);
+    var score = nz.length * 100 + min;
+    if (score > bestScore) { bestScore = score; best = d; }
+  });
+  return best;
+}
+function parseDelimited(text, delim) {
+  var rows = [], row = [], cell = "", inQ = false, i, ch;
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  for (i = 0; i < text.length; i++) {
+    ch = text[i];
+    if (inQ) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; }
+        else inQ = false;
+      } else cell += ch;
+    } else if (ch === '"' && cell === "") {
+      inQ = true;
+    } else if (ch === delim) {
+      row.push(cell); cell = "";
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); cell = "";
+      rows.push(row); row = [];
+    } else cell += ch;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+/* ---------- state ---------- */
+var files = [];        // {name, size, enc, delim, rows(all incl header), previewIdx}
+var previewIdx = 0;
+var colState = [];     // [{id, orig, keep, rename, key}] in display order
+var colSignature = "";
+var lastResult = null; // {headers, rows, stats}
+
+function hasHeader() { return el("optHeader").checked; }
+function mergeMode() { return document.querySelector('input[name="mergeMode"]:checked').value; }
+function dedupeMode() { return document.querySelector('input[name="dedupeMode"]:checked').value; }
+
+function fileHeaders(f) {
+  var width = 0;
+  f.rows.forEach(function (r) { if (r.length > width) width = r.length; });
+  var heads = [];
+  for (var i = 0; i < width; i++) {
+    var h = hasHeader() && f.rows.length ? String(f.rows[0][i] == null ? "" : f.rows[0][i]).trim() : "";
+    heads.push(h || ("col" + (i + 1)));
+  }
+  // disambiguate duplicate header names within a file
+  var seen = {};
+  heads = heads.map(function (h) {
+    if (seen[h]) { seen[h]++; return h + "_" + seen[h]; }
+    seen[h] = 1; return h;
+  });
+  return heads;
+}
+function fileDataRows(f) { return hasHeader() ? f.rows.slice(1) : f.rows.slice(); }
+
+function mergedColumns() {
+  if (!files.length) return [];
+  if (mergeMode() === "stack") return fileHeaders(files[0]).slice();
+  var cols = [], seen = {};
+  files.forEach(function (f) {
+    fileHeaders(f).forEach(function (h) {
+      if (!seen[h]) { seen[h] = 1; cols.push(h); }
+    });
+  });
+  return cols;
+}
+
+function syncColState() {
+  var cols = mergedColumns();
+  var sig = mergeMode() + "|" + (hasHeader() ? 1 : 0) + "|" + cols.join("");
+  if (sig === colSignature) return;
+  var prev = {};
+  colState.forEach(function (c) { prev[c.id] = c; });
+  colState = cols.map(function (name) {
+    var p = prev[name];
+    return { id: name, orig: name, keep: p ? p.keep : true, rename: p ? p.rename : name, key: p ? p.key : false };
+  });
+  colSignature = sig;
+  renderColList();
+}
+
+function renderColList() {
+  var box = el("colList");
+  while (box.firstChild) box.removeChild(box.firstChild);
+  el("colCard").classList.toggle("hidden", !colState.length);
+  colState.forEach(function (c, idx) {
+    var row = mk("div", null, "colrow");
+    var keepLab = mk("label");
+    var keep = mk("input"); keep.type = "checkbox"; keep.checked = c.keep;
+    keep.addEventListener("change", function () { c.keep = keep.checked; recompute(); });
+    keepLab.appendChild(keep); keepLab.appendChild(mk("span", t("keep")));
+    row.appendChild(keepLab);
+    row.appendChild(mk("span", c.orig, "orig"));
+    var name = mk("input"); name.type = "text"; name.value = c.rename;
+    name.addEventListener("input", function () { c.rename = name.value; recompute(); });
+    row.appendChild(name);
+    var keyLab = mk("label");
+    var key = mk("input"); key.type = "checkbox"; key.checked = c.key; key.disabled = LITE;
+    key.addEventListener("change", function () { c.key = key.checked; recompute(); });
+    keyLab.appendChild(key); keyLab.appendChild(mk("span", t("key")));
+    row.appendChild(keyLab);
+    var up = mk("button", "↑ " + t("up"), "mini"); up.type = "button"; up.disabled = idx === 0;
+    up.addEventListener("click", function () { colState.splice(idx - 1, 0, colState.splice(idx, 1)[0]); renderColList(); recompute(); });
+    var down = mk("button", "↓ " + t("down"), "mini"); down.type = "button"; down.disabled = idx === colState.length - 1;
+    down.addEventListener("click", function () { colState.splice(idx + 1, 0, colState.splice(idx, 1)[0]); renderColList(); recompute(); });
+    row.appendChild(up); row.appendChild(down);
+    box.appendChild(row);
+  });
+}
+
+/* ---------- cleaning helpers ---------- */
+function normalizeDate(v) {
+  var s = v.trim(), m;
+  m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+  if (!m) m = s.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日(?:\s*(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+  if (!m) return v;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return v;
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var out = y + "-" + pad(mo) + "-" + pad(d);
+  if (m[4] != null) out += " " + pad(+m[4]) + ":" + m[5] + ":" + (m[6] || "00");
+  return out;
+}
+function cleanNumber(v) {
+  var s = v.trim();
+  var m = s.match(/^([¥$€£]|RMB|CNY|USD)?\s*(-?[\d,]+(?:\.\d+)?)$/i);
+  if (!m) return v;
+  var num = m[2].replace(/,/g, "");
+  if (!/^-?\d+(\.\d+)?$/.test(num)) return v;
+  return num;
+}
+function sanitizeFileName(name) {
+  var s = String(name || "").replace(/[\/\\:*?"<>|\x00-\x1f]/g, "_").replace(/\.{2,}/g, "_").replace(/^\.+/, "").trim();
+  return /^[_\s.]*$/.test(s) ? "merged-cleaned" : s;
+}
+
+/* ---------- pipeline ---------- */
+function recompute() {
+  syncColState();
+  var warn = [];
+  if (!files.length) {
+    lastResult = null;
+    el("resultCard").classList.add("hidden");
+    el("fileArea").classList.add("hidden");
+    return;
+  }
+  el("fileArea").classList.remove("hidden");
+  renderFileTable(); renderPreview();
+
+  var cols = mergedColumns();
+  var colIndex = {};
+  cols.forEach(function (c, i) { colIndex[c] = i; });
+  var addSource = el("optSource").checked;
+  var rows = [], imported = 0;
+
+  files.forEach(function (f) {
+    var heads = fileHeaders(f);
+    var data = fileDataRows(f);
+    imported += data.length;
+    data.forEach(function (r) {
+      var out = new Array(cols.length).fill("");
+      if (mergeMode() === "align") {
+        heads.forEach(function (h, i) { out[colIndex[h]] = r[i] == null ? "" : r[i]; });
+      } else {
+        for (var i = 0; i < cols.length; i++) out[i] = r[i] == null ? "" : r[i];
+      }
+      if (addSource) out.push(f.name);
+      rows.push(out);
+    });
+  });
+  var mergedCount = rows.length;
+
+  var doTrim = el("optTrim").checked, doDate = el("optDate").checked, doNum = el("optNumber").checked;
+  if (doTrim || doDate || doNum) {
+    rows = rows.map(function (r) {
+      return r.map(function (v, i) {
+        if (addSource && i === r.length - 1) return v;
+        var s = v;
+        if (doTrim) s = s.trim();
+        if (doDate) s = normalizeDate(s);
+        if (doNum) s = cleanNumber(s);
+        return s;
+      });
+    });
+  }
+
+  var emptyRemoved = 0;
+  if (el("optEmptyRows").checked) {
+    var before = rows.length;
+    rows = rows.filter(function (r) {
+      return r.some(function (v, i) { return !(addSource && i === r.length - 1) && String(v).trim() !== ""; });
+    });
+    emptyRemoved = before - rows.length;
+  }
+
+  // column selection / order / rename (source col always kept last)
+  var kept = colState.filter(function (c) { return c.keep; });
+  var keptIdx = kept.map(function (c) { return colIndex[c.id]; });
+  var headers = kept.map(function (c) { return c.rename.trim() || c.orig; });
+  if (addSource) headers.push(t("sourceCol"));
+
+  if (el("optEmptyCols").checked && rows.length) {
+    var nonEmpty = keptIdx.map(function (ci) {
+      return rows.some(function (r) { return String(r[ci]).trim() !== ""; });
+    });
+    if (nonEmpty.some(function (x) { return !x; })) {
+      kept = kept.filter(function (_, i) { return nonEmpty[i]; });
+      keptIdx = keptIdx.filter(function (_, i) { return nonEmpty[i]; });
+      headers = kept.map(function (c) { return c.rename.trim() || c.orig; });
+      if (addSource) headers.push(t("sourceCol"));
+    }
+  }
+
+  var projected = rows.map(function (r) {
+    var out = keptIdx.map(function (ci) { return r[ci]; });
+    if (addSource) out.push(r[r.length - 1]);
+    return out;
+  });
+
+  var dupRemoved = 0, mode = dedupeMode();
+  if (mode === "cols" && LITE) mode = "none";
+  if (mode !== "none" && projected.length) {
+    var keyPos = null;
+    if (mode === "cols") {
+      keyPos = [];
+      kept.forEach(function (c, i) { if (c.key) keyPos.push(i); });
+      if (!keyPos.length) { warn.push(t("warnNoKey")); keyPos = null; }
+    }
+    if (mode === "row" || keyPos) {
+      var seen = {}, before2 = projected.length;
+      projected = projected.filter(function (r) {
+        var k = keyPos ? keyPos.map(function (i) { return r[i]; }).join("")
+                       : r.slice(0, keptIdx.length).join("");
+        if (seen[k]) return false;
+        seen[k] = 1; return true;
+      });
+      dupRemoved = before2 - projected.length;
+    }
+  }
+
+  var liteTruncated = false;
+  if (LITE && projected.length > LITE_ROW_LIMIT) {
+    projected = projected.slice(0, LITE_ROW_LIMIT);
+    liteTruncated = true;
+    warn.push(t("warnLite"));
+  }
+
+  lastResult = {
+    headers: headers, rows: projected,
+    stats: { imported: imported, merged: mergedCount, dup: dupRemoved, empty: emptyRemoved, final: projected.length, cols: headers.length },
+    liteTruncated: liteTruncated
+  };
+  renderResult(warn);
+}
+
+function renderTable(table, headers, rows, maxRows) {
+  while (table.firstChild) table.removeChild(table.firstChild);
+  if (headers && headers.length) {
+    var tr = mk("tr");
+    headers.forEach(function (h) { tr.appendChild(mk("th", h)); });
+    var thead = mk("thead"); thead.appendChild(tr); table.appendChild(thead);
+  }
+  var tbody = mk("tbody");
+  rows.slice(0, maxRows).forEach(function (r) {
+    var tr = mk("tr");
+    r.forEach(function (v) { var td = mk("td", v); td.title = v; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+}
+
+function renderFileTable() {
+  var table = el("fileTable");
+  while (table.firstChild) table.removeChild(table.firstChild);
+  var tr = mk("tr");
+  [t("thFile"), t("thRows"), t("thCols"), t("thDelim"), t("thEnc"), t("thAct")].forEach(function (h) { tr.appendChild(mk("th", h)); });
+  var thead = mk("thead"); thead.appendChild(tr); table.appendChild(thead);
+  var tbody = mk("tbody");
+  files.forEach(function (f, i) {
+    var tr = mk("tr"); if (i === previewIdx) tr.className = "sel";
+    var nameTd = mk("td");
+    var link = mk("button", f.name, "mini"); link.type = "button";
+    link.addEventListener("click", function () { previewIdx = i; renderFileTable(); renderPreview(); });
+    nameTd.appendChild(link); tr.appendChild(nameTd);
+    tr.appendChild(mk("td", String(fileDataRows(f).length)));
+    tr.appendChild(mk("td", String(fileHeaders(f).length)));
+    tr.appendChild(mk("td", f.delim === "," ? t("delimComma") : f.delim === ";" ? t("delimSemi") : t("delimTab")));
+    tr.appendChild(mk("td", f.enc));
+    var act = mk("td");
+    var rm = mk("button", t("remove"), "mini"); rm.type = "button";
+    rm.addEventListener("click", function () {
+      files.splice(i, 1);
+      if (previewIdx >= files.length) previewIdx = Math.max(0, files.length - 1);
+      colSignature = ""; recompute();
+    });
+    act.appendChild(rm); tr.appendChild(act);
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+}
+
+function renderPreview() {
+  var f = files[previewIdx];
+  if (!f) { renderTable(el("previewTable"), [], [], 0); return; }
+  renderTable(el("previewTable"), fileHeaders(f), fileDataRows(f), 20);
+}
+
+function renderResult(warn) {
+  el("resultCard").classList.remove("hidden");
+  var s = lastResult.stats, box = el("stats");
+  while (box.firstChild) box.removeChild(box.firstChild);
+  [[t("statIn"), s.imported], [t("statMerged"), s.merged], [t("statDup"), s.dup],
+   [t("statEmpty"), s.empty], [t("statFinal"), s.final + " " + t("statRowsUnit") + " × " + s.cols + " " + t("statColsUnit")]
+  ].forEach(function (p) {
+    var span = mk("span");
+    span.appendChild(mk("span", p[0] + " "));
+    span.appendChild(mk("b", String(p[1])));
+    box.appendChild(span);
+  });
+  el("resultMsg").textContent = warn.join(" ");
+  renderTable(el("finalTable"), lastResult.headers, lastResult.rows, 20);
+  el("btnExport").disabled = !lastResult.rows.length && !lastResult.headers.length;
+}
+
+/* ---------- export ---------- */
+function exportText() {
+  if (!lastResult) return "";
+  var fmt = el("outFormat").value;
+  var guard = el("optFormula").checked;
+  var protect = function (v) {
+    var s = String(v);
+    if (guard && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return s;
+  };
+  var all = [lastResult.headers].concat(lastResult.rows);
+  if (fmt === "tsv") {
+    return all.map(function (r) {
+      return r.map(function (v) { return protect(v).replace(/[\t\r\n]+/g, " "); }).join("\t");
+    }).join("\r\n") + "\r\n";
+  }
+  var esc = function (v) {
+    var s = protect(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  return "\ufeff" + all.map(function (r) { return r.map(esc).join(","); }).join("\r\n") + "\r\n";
+}
+function doExport() {
+  var text = exportText();
+  if (!text) return;
+  var fmt = el("outFormat").value;
+  var name = sanitizeFileName(el("outName").value) + "." + fmt;
+  var blob = new Blob([text], { type: fmt === "tsv" ? "text/tab-separated-values;charset=utf-8" : "text/csv;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = mk("a"); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
+}
+
+/* ---------- import ---------- */
+function setImportMsg(text, cls) {
+  var m = el("importMsg");
+  m.textContent = text;
+  m.className = "msg" + (cls ? " " + cls : "");
+}
+async function importFiles(list) {
+  var arr = Array.prototype.slice.call(list);
+  var msgs = [];
+  if (files.length + arr.length > MAX_FILES) {
+    arr = arr.slice(0, Math.max(0, MAX_FILES - files.length));
+    msgs.push(t("errTooManyFiles"));
+  }
+  for (var i = 0; i < arr.length; i++) {
+    var file = arr[i];
+    if (file.size > MAX_FILE_BYTES) { msgs.push(file.name + " " + t("errTooBig")); continue; }
+    try {
+      var buf = await file.arrayBuffer();
+      var dec = decodeBytes(buf);
+      if (!dec.text.trim()) { msgs.push(file.name + " " + t("errEmpty")); continue; }
+      var delim = detectDelimiter(dec.text);
+      var rows = parseDelimited(dec.text, delim);
+      if (rows.length > MAX_ROWS_PER_FILE + 1) { msgs.push(file.name + " " + t("errTooManyRows")); continue; }
+      files.push({ name: file.name, size: file.size, enc: dec.enc, delim: delim, rows: rows });
+    } catch (e) {
+      msgs.push(file.name + " " + t("errParse"));
+    }
+    await new Promise(function (r) { setTimeout(r, 0); }); // yield between files
+  }
+  colSignature = "";
+  recompute();
+  if (files.length) msgs.unshift(t("okImported").replace("{n}", files.length));
+  setImportMsg(msgs.join(" "), msgs.length > 1 ? "warn" : "ok");
+}
+
+/* ---------- i18n / wiring ---------- */
+function applyLang() {
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  var map = {
+    tTitle: "title", tSub: "sub", tBadge: "badge", tDropBig: "dropBig", tDropSmall: "dropSmall",
+    btnClear: "clear", tPreviewTitle: "previewTitle", tOptTitle: "optTitle", tMergeLabel: "mergeLabel",
+    tAlign: "align", tAlignHint: "alignHint", tStack: "stack", tStackHint: "stackHint",
+    tHeader: "header", tHeaderHint: "headerHint", tSource: "source", tSourceHint: "sourceHint",
+    tDedupeLabel: "dedupeLabel", tDedupeNone: "dedupeNone", tDedupeRow: "dedupeRow",
+    tDedupeCols: "dedupeCols", tDedupeColsHint: "dedupeColsHint", tCleanLabel: "cleanLabel",
+    tTrim: "trim", tEmptyRows: "emptyRows", tEmptyCols: "emptyCols", tDate: "date", tDateHint: "dateHint",
+    tNumber: "number", tNumberHint: "numberHint", tColTitle: "colTitle", tResultTitle: "resultTitle",
+    tFinalPreview: "finalPreview", tFileNameLabel: "fileName", tFormatLabel: "format",
+    tFormatHint: "formatHint", tFormula: "formula", tFormulaHint: "formulaHint",
+    btnExport: "exportBtn", tFooter: "footer"
+  };
+  Object.keys(map).forEach(function (id) { el(id).textContent = t(map[id]); });
+  if (LITE) el("dedupeColsRadio").disabled = true;
+  setImportMsg("");
+  colSignature = ""; // re-render column list labels
+  recompute();
+}
+
+var drop = el("drop"), input = el("fileInput");
+drop.addEventListener("click", function () { input.click(); });
+drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+input.addEventListener("change", function () { importFiles(input.files); input.value = ""; });
+["dragenter", "dragover"].forEach(function (ev) {
+  drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); });
+});
+["dragleave", "drop"].forEach(function (ev) {
+  drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+});
+drop.addEventListener("drop", function (e) { importFiles(e.dataTransfer.files); });
+el("btnClear").addEventListener("click", function () {
+  files = []; previewIdx = 0; colSignature = ""; setImportMsg(""); recompute();
+});
+["optHeader", "optSource", "optTrim", "optEmptyRows", "optEmptyCols", "optDate", "optNumber"].forEach(function (id) {
+  el(id).addEventListener("change", function () { if (id === "optHeader") colSignature = ""; recompute(); });
+});
+document.querySelectorAll('input[name="mergeMode"], input[name="dedupeMode"]').forEach(function (r) {
+  r.addEventListener("change", function () { colSignature = ""; recompute(); });
+});
+el("btnExport").addEventListener("click", doExport);
+
+applyLang();
+
+window.CsvTool = {
+  get files() { return files; },
+  get result() { return lastResult; },
+  get colState() { return colState; },
+  recompute: recompute,
+  exportText: exportText,
+  sanitizeFileName: sanitizeFileName,
+  parseDelimited: parseDelimited,
+  detectDelimiter: detectDelimiter,
+  LITE: LITE
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All tools — Free local tools, no uploads | Hutu Labs</title>
+<meta name="description" content="All Hutu Labs tools: PDF Studio, Image Batch Tool (compress to an exact KB size), CSV merge &amp; cleanup (free Lite, 500 rows), word counter, JSON formatter, password generator and timestamp converter. Everything runs locally — files are never uploaded.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hutulabs.top/tools-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://hutulabs.top/tools.html">
+<link rel="alternate" hreflang="en" href="https://hutulabs.top/tools-en.html">
+<link rel="alternate" hreflang="x-default" href="https://hutulabs.top/tools.html">
+<meta property="og:type" content="website"><meta property="og:title" content="All tools — Hutu Labs"><meta property="og:description" content="PDF editor, batch image compressor to an exact KB size, CSV cleaner and more. All local, no uploads."><meta property="og:url" content="https://hutulabs.top/tools-en.html"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Hutu Labs">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="All tools — Hutu Labs"><meta name="twitter:description" content="PDF editor, batch image compressor to an exact KB size, CSV cleaner and more. All local, no uploads.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17202a;--muted:#5b6672;--line:#e5e9e7;--accent:#0f766e;--accent-soft:#eef7f5}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.logo{font-weight:800;font-size:18px;text-decoration:none}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center;font-size:15px;color:var(--muted)}
+nav a{text-decoration:none;padding:8px 2px}
+nav a:hover{color:var(--accent)}
+.lang{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink);min-height:36px}
+.lang:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:48px 0 8px}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px}
+.lead{color:var(--muted);font-size:18px;line-height:1.7;margin:0;max-width:620px}
+h2.sec{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:40px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;background:#fff}
+.card:hover{border-color:#b9d8d3}
+.tag{align-self:flex-start;font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px}
+.card h3{font-size:22px;margin:14px 0 8px}
+.card p{color:var(--muted);line-height:1.7;margin:0;font-size:16px}
+.card .links{margin-top:auto;padding-top:20px;display:flex;gap:18px;flex-wrap:wrap}
+.card .links a{font-weight:700;color:var(--accent);text-decoration:none;padding:6px 0}
+.card .links a:hover{text-decoration:underline;text-underline-offset:3px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini a{border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;background:#fff;display:block}
+.mini a:hover{border-color:#b9d8d3}
+.mini b{display:block;font-size:17px;margin-bottom:6px}
+.mini span{color:var(--muted);font-size:14px;line-height:1.6}
+.mini b span,.mini .go span{color:inherit;font-size:inherit}
+.mini .go{display:block;margin-top:14px;color:var(--accent);font-weight:700;font-size:15px}
+.note{color:var(--muted);line-height:1.7;margin:36px 0 0;font-size:16px}
+.note a{color:var(--accent);font-weight:700;text-decoration:none}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7a8591;font-size:14px}
+footer a{color:var(--muted)}
+@media(max-width:720px){
+ .wrap{padding:0 18px}
+ nav{gap:12px;font-size:14px}
+ nav .hide-m{display:none}
+ .hero{padding:32px 0 4px}
+ .grid,.mini{grid-template-columns:1fr}
+ .card{padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/en.html">Hutu <span>Labs</span></a>
+  <nav>
+    <a href="/en.html">Home</a>
+    <a class="hide-m" href="/support.html">Sponsor</a>
+    <a class="hide-m" href="mailto:founder@hutulabs.top">Contact</a>
+    <a class="lang" href="/tools.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>All tools</h1>
+  <p class="lead">Every tool runs locally on your device. No uploads, no account. Click and use.</p>
+</section>
+
+<h2 class="sec">Featured</h2>
+<div class="grid">
+  <article class="card">
+    <span class="tag">Free online</span>
+    <h3>PDF Studio</h3>
+    <p>Edit text, erase watermarks, merge and delete pages, redact the text layer itself. Files never upload.</p>
+    <div class="links">
+      <a href="/pdf-en.html">Open English version →</a>
+      <a href="/pdf.html">Chinese version →</a>
+      <a href="https://hutulabs.itch.io/pdf-studio">Offline on itch</a>
+      <a href="https://hutulabs.gumroad.com/l/xyqpxl">Offline on Gumroad</a>
+    </div>
+  </article>
+  <article class="card">
+    <span class="tag">New · Offline</span>
+    <h3>Image Batch Tool</h3>
+    <p>Batch-compress to an exact KB size, resize, convert, watermark, rename, download as ZIP. EXIF location stripped.</p>
+    <div class="links">
+      <a href="/image-tool-en.html">Free online preview →</a>
+      <a href="https://hutulabs.itch.io/image-batch-tool">itch $0+ →</a>
+      <a href="https://hutulabs.gumroad.com/l/edwhwv">Gumroad $5.99 →</a>
+    </div>
+  </article>
+</div>
+
+<h2 class="sec">Free mini tools</h2>
+<div class="mini">
+  <a href="/csv-cleaner-en.html"><b>CSV Merge &amp; Cleanup</b><span>Merge CSVs by header name, dedupe rows, trim and clean. Free Lite up to 500 rows; full version unlimited with key-column dedupe.</span><span class="go">Open →</span></a>
+  <a href="/text-counter.html"><b>Word Counter</b><span>Characters, Chinese, words and lines, plus duplicate-line removal.</span><span class="go">Open →</span></a>
+  <a href="/json-formatter.html"><b>JSON Formatter</b><span>Format, validate and minify JSON with clear error messages.</span><span class="go">Open →</span></a>
+  <a href="/password-generator.html"><b>Password Generator</b><span>Strong passwords from cryptographic randomness, never stored.</span><span class="go">Open →</span></a>
+  <a href="/timestamp-converter.html"><b>Timestamp Converter</b><span>Unix seconds or milliseconds to local and UTC time.</span><span class="go">Open →</span></a>
+</div>
+
+<p class="note">The tools are free, kept going by sponsors and offline editions. If one helped, please <a href="/support.html">sponsor Hutu Labs</a>.</p>
+
+<footer>
+  <span>© 2026 Hutu Labs · Independent, bootstrapped</span>
+  <span><a href="mailto:founder@hutulabs.top">founder@hutulabs.top</a> · <a href="/en.html">Home</a> · <a href="/privacy.html">Privacy</a></span>
+</footer>
+</div>
+</body>
+</html>
