@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Offline Tools — Excel/CSV Cleanup, PDF to Excel, Batch Images | Hutu Labs</title>
+<meta name="description" content="Custom offline tools by Hutu Labs: Excel/CSV cleanup, merge and dedupe; text PDF to Excel/CSV; batch image processing; Shopify/WooCommerce product CSV conversion; batch file organizing. Only jobs that can be verified 100% against written acceptance criteria. Sample first, tests must pass, no login to your accounts.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hutulabs.top/custom-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://hutulabs.top/custom.html">
+<link rel="alternate" hreflang="en" href="https://hutulabs.top/custom-en.html">
+<link rel="alternate" hreflang="x-default" href="https://hutulabs.top/custom.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Custom Offline Tools — Hutu Labs"><meta property="og:description" content="Excel/CSV cleanup, text PDF to Excel, batch images, product CSV conversion. Only jobs verifiable 100% against written criteria."><meta property="og:url" content="https://hutulabs.top/custom-en.html"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Hutu Labs">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Custom Offline Tools — Hutu Labs"><meta name="twitter:description" content="Excel/CSV cleanup, text PDF to Excel, batch images, product CSV conversion. Only verifiable jobs accepted.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Custom Offline Tools","serviceType":"Offline data-processing tool development","url":"https://hutulabs.top/custom-en.html","inLanguage":"en","description":"Excel/CSV cleanup merge dedupe, text PDF to Excel/CSV, batch image processing, Shopify/WooCommerce product CSV conversion, batch file organizing. Only jobs verifiable 100% against written acceptance criteria.","provider":{"@type":"Organization","name":"Hutu Labs","url":"https://hutulabs.top/","email":"founder@hutulabs.top"},"offers":{"@type":"Offer","priceCurrency":"USD","price":"30","description":"One-off processing from $30; reusable offline tools $80/$150"}}</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17202a;--muted:#5b6672;--line:#e5e9e7;--accent:#0f766e;--accent-soft:#eef7f5}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.logo{font-weight:800;font-size:18px;text-decoration:none}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:20px;align-items:center;font-size:15px;color:var(--muted)}
+nav a{text-decoration:none;padding:8px 2px}
+nav a:hover{color:var(--accent)}
+.lang{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink);min-height:36px}
+.lang:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:48px 0 8px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.12;letter-spacing:-.02em;margin:14px 0}
+.lead{color:var(--muted);font-size:18px;line-height:1.7;margin:0;max-width:680px}
+h2.sec{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:40px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff}
+.card:hover{border-color:#b9d8d3}
+.tag{align-self:flex-start;font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px}
+.card h3{font-size:21px;margin:12px 0 8px}
+.card p{color:var(--muted);line-height:1.7;margin:0;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.step b{display:block;font-size:16px;margin-bottom:6px}
+.step b i{color:var(--accent);font-style:normal;margin-right:6px}
+.step span{color:var(--muted);font-size:14px;line-height:1.6}
+.list{border:1px solid var(--line);border-radius:20px;padding:8px 26px;background:#fff}
+.list li{line-height:1.75;color:var(--muted);font-size:16px;margin:12px 0}
+.list b{color:var(--ink)}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price .num{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}
+.price .num span{font-size:15px;color:var(--muted);font-weight:600}
+.cta{border-top:1px solid var(--line);margin-top:40px;padding:32px 0 8px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.cta b{font-size:20px}
+.cta p{color:var(--muted);line-height:1.65;margin:6px 0 0;max-width:560px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;font-size:16px}
+.btn:hover{background:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7a8591;font-size:14px}
+footer a{color:var(--muted)}
+@media(max-width:720px){
+ .wrap{padding:0 18px}
+ nav{gap:12px;font-size:14px}
+ nav .hide-m{display:none}
+ .hero{padding:32px 0 4px}
+ .grid,.steps,.price{grid-template-columns:1fr}
+ .card{padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/en.html">Hutu <span>Labs</span></a>
+  <nav>
+    <a href="/tools-en.html">Tools</a>
+    <a class="hide-m" href="/support.html">Sponsor</a>
+    <a class="hide-m" href="mailto:founder@hutulabs.top">Contact</a>
+    <a class="lang" href="/custom.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Custom service · Offline delivery · 100% verifiable</div>
+  <h1>Custom offline tools,<br>only if they can be verified.</h1>
+  <p class="lead">Turn repetitive spreadsheet, file and image work into an offline tool, or have it processed once for you. I only take jobs that can be pinned down 100% in written acceptance criteria: criteria first, a working sample next, tests must all pass before I accept. If it cannot be verified, I will tell you up front instead of taking your money.</p>
+</section>
+
+<h2 class="sec">What I can build</h2>
+<div class="grid">
+  <article class="card"><span class="tag">Most requested</span><h3>Excel / CSV cleanup, merge &amp; dedupe</h3><p>Merge files by header, remove duplicates, normalize dates and numbers, clean spaces, blank rows and garbled text. Verified by row counts, dedupe rules and a change log.</p></article>
+  <article class="card"><span class="tag">Text PDF</span><h3>Text PDF to Excel / CSV</h3><p>Extract tables from PDFs with a real text layer into Excel/CSV, column mapping confirmed first. Verified by page/row counts and totals.</p></article>
+  <article class="card"><span class="tag">Batch images</span><h3>Batch resize, compress &amp; rename images</h3><p>Resize in bulk, compress to an exact KB size, convert formats, add watermarks, rename by rule. Verified by dimensions, format, naming list and spot checks.</p></article>
+  <article class="card"><span class="tag">E-commerce CSV</span><h3>Shopify / WooCommerce product CSV</h3><p>Convert, fix and pre-check product CSV files. You get the CSV and a pre-check report — I never log in to your store. Verified by headers, unique SKUs and required fields.</p></article>
+  <article class="card"><span class="tag">Files</span><h3>Batch file rename, organize &amp; dedupe</h3><p>Rename by rule, sort into folders, find duplicate files. Verified by before/after lists, conflict handling and a rollback list.</p></article>
+  <article class="card"><span class="tag">Similar jobs</span><h3>Other verifiable offline tools</h3><p>If the job can be written as clear acceptance criteria and proven with a sample, we can talk. If the criteria are fuzzy, I will help pin them down before deciding.</p></article>
+</div>
+
+<h2 class="sec">How acceptance works</h2>
+<div class="steps">
+  <div class="step"><b><i>1</i>Requirements</b><span>Email me what needs processing and what the input/output look like.</span></div>
+  <div class="step"><b><i>2</i>Criteria</b><span>We write checkable criteria: row counts, rules, formats, lists.</span></div>
+  <div class="step"><b><i>3</i>Sample</b><span>I build a sample from your files first. It must work before I accept the job.</span></div>
+  <div class="step"><b><i>4</i>Tests</b><span>Every criterion is tested. All must pass, or I fix until they do.</span></div>
+  <div class="step"><b><i>5</i>Delivery</b><span>You get the result or the offline tool, with reconciliation lists. I handle sales and support end to end.</span></div>
+</div>
+
+<h2 class="sec">What I do not take</h2>
+<ul class="list">
+  <li><b>Scanned-document OCR and handwriting</b>: accuracy cannot be guaranteed 100%, so no. Text PDFs are fine.</li>
+  <li><b>Subjective design</b>: “looks good” cannot be written as acceptance criteria.</li>
+  <li><b>Logging in to your accounts</b>: no store, email or admin access — files and tools only.</li>
+  <li><b>Systems needing long-term maintenance</b>: offline tools and one-off processing only, no hosted services.</li>
+  <li><b>Jobs with unclear criteria</b>: criteria first; if they cannot be pinned down, I decline.</li>
+</ul>
+
+<h2 class="sec">Pricing</h2>
+<div class="price">
+  <article class="card"><span class="tag">One-off processing</span><div class="num">$30<span> from</span></div><p>You send the files, I return the processed result with a reconciliation list. Best for one-time jobs.</p></article>
+  <article class="card"><span class="tag">Reusable tool · standard</span><div class="num">$80</div><p>An offline tool you can run yourself again and again. Local only, files never uploaded.</p></article>
+  <article class="card"><span class="tag">Reusable tool · complex</span><div class="num">$150</div><p>Complex rules, multiple files and formats, with test cases and an acceptance checklist.</p></article>
+</div>
+<p class="lead" style="font-size:15px;margin-top:14px">Final price is confirmed against the requirements and criteria — nothing is charged before that. Jobs that cannot be verified 100% are declined.</p>
+
+<section class="cta">
+  <div>
+    <b>Email me your requirements</b>
+    <p>Tell me what files you have, what result you want, and whether you can share a sample file. Sales, support and delivery are all handled by me — you just verify the result.</p>
+  </div>
+  <a class="btn" href="mailto:founder@hutulabs.top?subject=Custom%20tool%20request">Email founder@hutulabs.top</a>
+</section>
+
+<footer>
+  <span>© 2026 Hutu Labs · Independent developer</span>
+  <span><a href="mailto:founder@hutulabs.top">founder@hutulabs.top</a> · <a href="/tools-en.html">All tools</a> · <a href="/privacy.html">Privacy</a></span>
+</footer>
+</div>
+</body>
+</html>
